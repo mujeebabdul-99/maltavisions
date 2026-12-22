@@ -17,3 +17,9 @@ dist/
 
 # Editor
 .idea/
+
+# Local notes / agent instructions
+CURSOR_INSTRUCTIONS.md
+**/CURSOR_INSTRUCTIONS.md
+**/CURSOR_INSTRUCTIONS_PAGES.md
+writing-block.md
