@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 2,
+  "name": "mv/site-footer",
+  "title": "MV · Site footer",
+  "category": "maltavisions",
+  "icon": "editor-insertionpoint",
+  "description": "Footer. Used in the footer template part.",
+  "textdomain": "maltavisions",
+  "supports": {
+    "anchor": true,
+    "align": false,
+    "html": false,
+    "customClassName": false,
+    "color": false,
+    "spacing": false,
+    "typography": false,
+    "mode": false,
+    "multiple": false,
+    "inserter": false
+  },
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "render": "file:./render.php"
+}

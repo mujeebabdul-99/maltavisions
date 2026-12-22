@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Products | MaltaVisions</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/mv/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;display=swap">
+<style>
+body{margin:0;background:#141312}
+a{color:inherit}a:hover{color:inherit}
+/* ===== PRODUCTS — product shelf, Easy Social Feed tour (reused section), why we build our own, plugin CTA =====
+   Knobs (scoped to .pp): --pp-radius corners · --pp-esf product green */
+.pp{--pp-radius:28px;--pp-esf:#3ba55c;--pp-line:rgba(246,242,236,.12)}
+.pp-hero.pg-hero::before{background:radial-gradient(closest-side,rgba(59,165,92,.18),rgba(59,165,92,0))}
+.pp-shelf{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin:clamp(48px,6vw,88px) 0 0;padding:0;list-style:none}
+.pp-card{position:relative;display:flex;flex-direction:column;min-height:300px;padding:32px;border:1px solid var(--pp-line);border-radius:var(--pp-radius);background:rgba(246,242,236,.035);overflow:hidden}
+.pp-card--live{background:linear-gradient(140deg,#0e2419 0%,#141312 70%);border-color:rgba(59,165,92,.35)}
+.pp-card--live::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(closest-side,rgba(59,165,92,.35),rgba(59,165,92,0));pointer-events:none}
+.pp-status{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:30px;padding:0 12px;border-radius:999px;background:rgba(59,165,92,.16);color:#8fe0a8;font:600 12px/1 var(--mv-body);letter-spacing:.12em;text-transform:uppercase}
+.pp-status::before{content:"";width:7px;height:7px;border-radius:50%;background:#5fd182}
+.pp-card h2{position:relative;margin:auto 0 0;padding-top:48px;font:700 clamp(40px,4.6vw,72px)/.95 var(--mv-display);letter-spacing:-.04em}
+.pp-card p{position:relative;margin:14px 0 0;max-width:44ch;color:var(--mist-300,#b8b1a7);font:400 17px/1.55 var(--mv-body)}
+.pp-links{position:relative;display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.pp-net{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin:24px 0 0;padding:0;list-style:none}
+.pp-card--next{border-style:dashed;border-color:rgba(246,242,236,.22);background:none}
+.pp-card--next .pp-status{background:rgba(246,242,236,.08);color:var(--mist-300,#b8b1a7)}
+.pp-card--next .pp-status::before{background:var(--mist-300,#b8b1a7)}
+.pp-card--next h2{font-size:clamp(32px,3vw,44px)}
+/* why we build our own */
+.pp-why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:clamp(40px,5vw,72px) 0 0;padding:0;list-style:none;border-top:1.5px solid var(--ink-900,#171513)}
+.pp-why li{padding:28px 32px 0 0}
+.pp-why li+li{padding-left:32px;border-left:1px solid var(--line-light,#d8d0c4)}
+.pp-why b{display:block;color:var(--coral-700,#b9381f);font:700 15px/1 var(--mv-display);font-variant-numeric:tabular-nums}
+.pp-why h3{margin:18px 0 0;font:600 clamp(24px,2.2vw,30px)/1.1 var(--mv-display);letter-spacing:-.025em}
+.pp-why p{margin:12px 0 0;color:var(--ink-600,#5a544d);font:400 16px/1.6 var(--mv-body)}
+/* plugin CTA band */
+.pp-band{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center;gap:40px;padding:clamp(36px,5vw,64px);border-radius:var(--pp-radius);background:var(--ink-900,#171513);color:var(--paper-50,#f6f2ec)}
+.pp-band h2{margin:0;font:700 clamp(36px,4.4vw,64px)/.95 var(--mv-display);letter-spacing:-.04em}
+.pp-band p{margin:16px 0 0;max-width:44ch;color:var(--mist-300,#b8b1a7);font:400 17px/1.55 var(--mv-body)}
+.pp-band .pg-actions{justify-content:flex-end;margin:0}
+.pp-code{margin:0;padding:22px 24px;border:1px solid rgba(246,242,236,.14);border-radius:18px;background:#0f0e0d;color:var(--mist-300,#b8b1a7);font:500 14px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;overflow-x:auto}
+.pp-code b{color:var(--mv-accent);font-weight:500}
+.pp-code i{color:#8fe0a8;font-style:normal}
+@media (max-width:999px){.pp-shelf,.pp-band{grid-template-columns:1fr}.pp-why{grid-template-columns:1fr}.pp-why li+li{padding-left:0;border-left:0;border-top:1px solid var(--line-light,#d8d0c4)}.pp-band .pg-actions{justify-content:flex-start}}
+</style>
+</helmet>
+<div class="mv-page pp">
+<dc-import name="SiteHeader" current="Products" hint-size="100%,104px"></dc-import>
+
+<main id="main">
+<section class="pg-hero pp-hero" aria-labelledby="pp-title">
+<div class="mv-wrap">
+<p class="pg-eyebrow">Products</p>
+<h1 class="pg-h1" id="pp-title">We ship our own <em>software</em> too.</h1>
+<p class="pg-lede">Alongside client work, we build and maintain WordPress products. Running them every day is how we stay sharp on the platform our clients rely on.</p>
+
+<ul class="pp-shelf">
+<li class="pp-card pp-card--live">
+<span class="pp-status">Live on WordPress.org</span>
+<h2>Easy Social Feed</h2>
+<p>Our WordPress plugin for embedding social media feeds. We took it over, rebuilt it with a modern look, and continue to develop it.</p>
+<ul class="pp-net" aria-label="Works with">
+<li class="pg-tag">Instagram</li><li class="pg-tag">Facebook</li><li class="pg-tag">YouTube</li><li class="pg-tag">X</li><li class="pg-tag">TikTok</li>
+</ul>
+<div class="pp-links">
+<a class="mv-btn mv-btn--primary" href="https://easysocialfeed.com/">Visit Easy Social Feed<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<a class="mv-btn mv-btn--ghost" href="https://wordpress.org/plugins/easy-facebook-likebox/">View on WordPress.org</a>
+</div>
+</li>
+<li class="pp-card pp-card--next">
+<span class="pp-status">In the works</span>
+<h2><em class="pg-ph">[Next product]</em></h2>
+<p>Use this slot for the next product once it is ready to announce, or remove it.</p>
+</li>
+</ul>
+</div>
+</section>
+
+<dc-import name="ProductSection" hint-size="100%,1044px"></dc-import>
+
+<section class="pg-sec pg-sec--paper" aria-labelledby="pp-why-title">
+<div class="mv-wrap">
+<div class="pg-intro">
+<div>
+<p class="pg-eyebrow">Why we build our own</p>
+<h2 class="pg-h2" id="pp-why-title">Products make us better at client work.</h2>
+</div>
+<p>Supporting a plugin across many different setups teaches things a single project never will.</p>
+</div>
+<ul class="pp-why">
+<li><b>01</b><h3>Real-world WordPress</h3><p>Every host, theme and plugin combination shows up in support. That experience goes straight into your build.</p></li>
+<li><b>02</b><h3>Built to be maintained</h3><p>We keep our own code updated release after release, so we write client code the same way.</p></li>
+<li><b>03</b><h3>Product thinking</h3><p>We plan features around the people who use them, not around a spec sheet.</p></li>
+</ul>
+</div>
+</section>
+
+<section class="pg-sec pg-sec--paper" aria-labelledby="pp-band-title" style="padding-top: 0">
+<div class="mv-wrap">
+<div class="pp-band">
+<div>
+<h2 id="pp-band-title">Need a plugin of your own?</h2>
+<p>We build custom plugins and integrations around your workflow, with the same care we give our own products.</p>
+<div class="pg-actions">
+<a class="mv-btn mv-btn--primary" href="ContactPage.dc.html">Talk about your plugin<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+</div>
+<pre class="pp-code" aria-hidden="true"><b>/**</b>
+<b> * Plugin Name:</b> <i>Your workflow</i>
+<b> * Author:</b> <i>MaltaVisions</i>
+<b> */</b>
+add_action( 'init', 'your_idea' );</pre>
+</div>
+</div>
+</section>
+</main>
+
+<dc-import name="SiteFooter" hint-size="100%,980px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4500}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 2,
+  "name": "mv/hero",
+  "title": "MV · Hero",
+  "category": "maltavisions",
+  "icon": "cover-image",
+  "description": "Headline and project showcase (styles live in assets/css/shell.css).",
+  "textdomain": "maltavisions",
+  "supports": {
+    "anchor": true,
+    "align": false,
+    "html": false,
+    "customClassName": false,
+    "color": false,
+    "spacing": false,
+    "typography": false,
+    "mode": false,
+    "multiple": false
+  },
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "render": "file:./render.php"
+}

@@ -1,0 +1,69 @@
+{
+  "key": "group_mv_contact",
+  "title": "Block: Contact",
+  "fields": [
+    {
+      "key": "field_mv_ct_eyebrow",
+      "label": "Eyebrow",
+      "name": "eyebrow",
+      "type": "text",
+      "default_value": "Contact"
+    },
+    {
+      "key": "field_mv_ct_title",
+      "label": "Heading",
+      "name": "title",
+      "type": "text",
+      "default_value": "Let’s talk about your project."
+    },
+    {
+      "key": "field_mv_ct_lede",
+      "label": "Intro",
+      "name": "lede",
+      "type": "textarea",
+      "rows": 3,
+      "new_lines": "",
+      "default_value": "Tell us a little about what you need. We will reply by email and arrange a call at a time that suits you."
+    },
+    {
+      "key": "field_mv_ct_email",
+      "label": "Email",
+      "name": "email",
+      "type": "email",
+      "default_value": "hello@maltavisions.com"
+    },
+    {
+      "key": "field_mv_ct_form",
+      "label": "Contact Form 7 form",
+      "name": "form",
+      "type": "post_object",
+      "post_type": [
+        "wpcf7_contact_form"
+      ],
+      "return_format": "id",
+      "multiple": 0,
+      "allow_null": 1,
+      "ui": 1,
+      "instructions": "Create the form from cf7/book-a-call-form.txt, then pick it here."
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "block",
+        "operator": "==",
+        "value": "mv/contact"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": "",
+  "active": true,
+  "description": "",
+  "show_in_rest": 0,
+  "modified": 1793664000
+}

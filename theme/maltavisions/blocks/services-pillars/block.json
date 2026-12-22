@@ -1,0 +1,164 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "mv/services-pillars",
+    "title": "MV · Services pillars",
+    "category": "maltavisions",
+    "icon": "columns",
+    "description": "Three expanding service panels. Native Gutenberg block (no ACF).",
+    "textdomain": "maltavisions",
+    "style": "file:./style.css",
+    "editorScript": "file:./index.js",
+    "supports": {
+        "anchor": true,
+        "align": false,
+        "html": false,
+        "customClassName": false,
+        "color": false,
+        "spacing": false,
+        "typography": false,
+        "multiple": false
+    },
+    "attributes": {
+        "pillars": {
+            "type": "array",
+            "default": [
+                {
+                    "id": "wp",
+                    "name": "WordPress",
+                    "heading": "WordPress, built to last.",
+                    "summary": "Custom themes, blocks, stores and plugins. Built from your design or ours, and easy for your team to edit.",
+                    "cta": "Plan a WordPress build",
+                    "ctaUrl": "/contact/",
+                    "proofLabel": "Seen in",
+                    "proof": [
+                        {
+                            "label": "Guardian Angel",
+                            "url": "/portfolio/guardian-angel/",
+                            "placeholder": false
+                        },
+                        {
+                            "label": "New England Conservatory",
+                            "url": "https://necmusic.edu/",
+                            "placeholder": false
+                        },
+                        {
+                            "label": "Fairwave",
+                            "url": "https://maltavisions.com/portfolio/fair-wave/",
+                            "placeholder": false
+                        }
+                    ],
+                    "items": [
+                        {
+                            "title": "Custom themes and blocks",
+                            "text": "Gutenberg blocks and ACF layouts your editors can use without a developer."
+                        },
+                        {
+                            "title": "WooCommerce stores",
+                            "text": "Product pages, checkout and the extras your shop needs."
+                        },
+                        {
+                            "title": "Custom plugins and integrations",
+                            "text": "Features built around your workflow, connected to the tools you use."
+                        },
+                        {
+                            "title": "Your design, built faithfully",
+                            "text": "We work from Figma or your existing files."
+                        },
+                        {
+                            "title": "Existing sites",
+                            "text": "New features, fixes and speed work on established WordPress sites."
+                        }
+                    ]
+                },
+                {
+                    "id": "custom",
+                    "name": "Custom websites",
+                    "heading": "Custom websites, built around one job.",
+                    "summary": "When a template will not do, we design and build a site around what it has to achieve, and nothing else.",
+                    "cta": "Talk about a custom site",
+                    "ctaUrl": "/contact/",
+                    "proofLabel": "Seen in",
+                    "proof": [
+                        {
+                            "label": "Amaya Sales",
+                            "url": "/portfolio/amaya-sales/",
+                            "placeholder": false
+                        },
+                        {
+                            "label": "Meals on Wheels",
+                            "url": "/portfolio/meals-on-wheels/",
+                            "placeholder": false
+                        },
+                        {
+                            "label": "Kind of Famous",
+                            "url": "/portfolio/kind-of-famous/",
+                            "placeholder": false
+                        }
+                    ],
+                    "items": [
+                        {
+                            "title": "UX and UI design",
+                            "text": "Flows and screens designed and tested before any code."
+                        },
+                        {
+                            "title": "Front-end build",
+                            "text": "Fast, accessible pages that hold up on every screen size."
+                        },
+                        {
+                            "title": "The right platform",
+                            "text": "We recommend the stack that fits the project, not the other way round."
+                        },
+                        {
+                            "title": "Performance and accessibility",
+                            "text": "Checked as we build, not bolted on at the end."
+                        },
+                        {
+                            "title": "Launch and handover",
+                            "text": "Hosting, go-live and training for your team."
+                        }
+                    ]
+                },
+                {
+                    "id": "ai",
+                    "name": "AI",
+                    "heading": "AI inside the website, not beside it.",
+                    "summary": "Assistants, evaluation and automation that work with your own content and data.",
+                    "cta": "Explore an AI feature",
+                    "ctaUrl": "/contact/",
+                    "proofLabel": "Seen in",
+                    "proof": [
+                        {
+                            "label": "SpecterAI",
+                            "url": "/portfolios/",
+                            "placeholder": false
+                        }
+                    ],
+                    "items": [
+                        {
+                            "title": "AI assistants on your content",
+                            "text": "A tutor or helper that answers from your pages and lessons."
+                        },
+                        {
+                            "title": "AI evaluation and feedback",
+                            "text": "Submissions checked against reference answers, with feedback back to the user."
+                        },
+                        {
+                            "title": "AI agents for routine tasks",
+                            "text": "Repetitive work handled automatically, with a person in the loop."
+                        },
+                        {
+                            "title": "Connected to your data",
+                            "text": "Integrations with your storage and services, such as AWS."
+                        },
+                        {
+                            "title": "Design to deployment",
+                            "text": "From the first sketch to the live feature, in one team."
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "render": "file:./render.php"
+}

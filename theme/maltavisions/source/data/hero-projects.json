@@ -1,0 +1,50 @@
+[
+  {
+    "id": "fairwave",
+    "title": "Fairwave",
+    "kind": "Client project",
+    "role": "Custom WordPress development · Client-supplied design",
+    "href": "https://maltavisions.com/portfolio/fair-wave/",
+    "linkLabel": "View project",
+    "alt": "Fairwave homepage: the headline “Local specialty coffee, collected.” over a photo of a coffee farmer walking between banana plants.",
+    "w": 1800,
+    "h": 915,
+    "focus": "38% 0%",
+    "tint": "#26221d",
+    "glow": "#a07a4c",
+    "glass": 0.66,
+    "image": "assets/images/fairwave-home.jpg"
+  },
+  {
+    "id": "guardian-angel",
+    "title": "Guardian Angel",
+    "kind": "Client project",
+    "role": "Custom WordPress theme with ACF flexible content and a kit builder · Client-supplied design",
+    "href": "https://maltavisions.com/portfolio/guardian-angel/",
+    "linkLabel": "View project",
+    "alt": "Guardian Angel homepage: the headline “Wearable 360° lights designed for every activity.” beside a hand holding a GA safety light.",
+    "w": 1800,
+    "h": 834,
+    "focus": "30% 0%",
+    "tint": "#241314",
+    "glow": "#d62b2b",
+    "glass": 0.8,
+    "image": "assets/images/guardian-angel-home.jpg"
+  },
+  {
+    "id": "new-england-conservatory",
+    "title": "New England Conservatory",
+    "kind": "Client project",
+    "role": "Custom WordPress features and blocks",
+    "href": "https://necmusic.edu/",
+    "linkLabel": "Visit the site",
+    "alt": "New England Conservatory homepage: the headline “Advance your artistry.” over a photo of students performing in an orchestra.",
+    "w": 1800,
+    "h": 709,
+    "focus": "0% 0%",
+    "tint": "#211b12",
+    "glow": "#b08a3e",
+    "glass": 0.72,
+    "image": "assets/images/nec-home.jpg"
+  }
+]

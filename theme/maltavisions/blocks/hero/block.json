@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mv/hero",
+  "title": "MV \u00b7 Hero",
+  "category": "maltavisions",
+  "icon": "cover-image",
+  "description": "Headline and project showcase. Native Gutenberg block (no ACF).",
+  "textdomain": "maltavisions",
+  "editorScript": "file:./index.js",
+  "supports": {
+    "anchor": true,
+    "align": false,
+    "html": false,
+    "customClassName": false,
+    "color": false,
+    "spacing": false,
+    "typography": false,
+    "multiple": false
+  },
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "titleLine1": {
+      "type": "string"
+    },
+    "titleLine2": {
+      "type": "string"
+    },
+    "lede": {
+      "type": "string"
+    },
+    "primaryLabel": {
+      "type": "string"
+    },
+    "primaryUrl": {
+      "type": "string"
+    },
+    "secondaryLabel": {
+      "type": "string"
+    },
+    "secondaryUrl": {
+      "type": "string"
+    },
+    "stageLabel": {
+      "type": "string"
+    },
+    "projects": {
+      "type": "array"
+    }
+  },
+  "render": "file:./render.php"
+}

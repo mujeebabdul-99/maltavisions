@@ -1,0 +1,38 @@
+/* Editor canvas only. Front-end styles stay in shell.css and the block styles. */
+
+.editor-styles-wrapper {
+	--mv-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+	--mv-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+	--mv-max: 1440px;
+	--mv-gutter: clamp(16px, 4vw, 56px);
+	--mv-header-h: 104px;
+	--mv-logo-h: 32px;
+	--mv-head-gap: 28px;
+	--mv-h1: clamp(56px, 8vw, 128px);
+	--mv-indent: 34%;
+	--mv-overlap: 64px;
+	--mv-ratio: 16 / 9.2;
+	--mv-dur: 520ms;
+	--mv-ease: cubic-bezier(.2, .7, .1, 1);
+	--mv-accent: #ff6b4f;
+}
+
+.editor-styles-wrapper .mv-landing-editor {
+	min-height: 48px;
+}
+
+.editor-styles-wrapper .mv-editor-status {
+	min-height: 120px;
+	padding: 28px 32px;
+	color: #f6f2ec;
+	font: 600 15px/1.4 var(--mv-body);
+}
+
+.editor-styles-wrapper .mv-editor-html {
+	max-width: none;
+}
+
+/* The fullscreen menu is position:fixed on the site. In the editor iframe that covers the page. */
+.editor-styles-wrapper .mv-menu {
+	position: absolute;
+}

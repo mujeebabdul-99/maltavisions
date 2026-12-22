@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mv/site-footer-inner",
+  "title": "MV \u00b7 Site footer (inner)",
+  "category": "maltavisions",
+  "icon": "editor-insertmore",
+  "description": "Inner-page footer. Navigate and Legal come from menus. Native Gutenberg block (no ACF).",
+  "textdomain": "maltavisions",
+  "editorScript": "file:./index.js",
+  "supports": {
+    "anchor": true,
+    "align": false,
+    "html": false,
+    "customClassName": false,
+    "color": false,
+    "spacing": false,
+    "typography": false,
+    "multiple": false,
+    "inserter": false
+  },
+  "attributes": {
+    "lead": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "blurb": {
+      "type": "string"
+    },
+    "backLabel": {
+      "type": "string"
+    },
+    "backUrl": {
+      "type": "string"
+    }
+  },
+  "render": "file:./render.php"
+}

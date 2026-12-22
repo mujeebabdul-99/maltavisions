@@ -1,0 +1,78 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "mv/ways-to-work",
+    "title": "MV · Ways to work",
+    "category": "maltavisions",
+    "icon": "groups",
+    "description": "Project, care and partner cards. Native Gutenberg block (no ACF).",
+    "textdomain": "maltavisions",
+    "style": "file:./style.css",
+    "editorScript": "file:./index.js",
+    "supports": {
+        "anchor": true,
+        "align": false,
+        "html": false,
+        "customClassName": false,
+        "color": false,
+        "spacing": false,
+        "typography": false,
+        "multiple": false
+    },
+    "attributes": {
+        "eyebrow": {
+            "type": "string",
+            "default": "Ways to work with us"
+        },
+        "title": {
+            "type": "string",
+            "default": "Pick the setup that fits."
+        },
+        "intro": {
+            "type": "string",
+            "default": "Every engagement starts with a call and a written scope. No surprises later."
+        },
+        "ways": {
+            "type": "array",
+            "default": [
+                {
+                    "for": "For a new build or redesign",
+                    "title": "A project",
+                    "text": "A defined scope, delivered in stages you can review.",
+                    "points": [
+                        "Written scope before we start",
+                        "Staging site for every review",
+                        "Handover and training at launch"
+                    ],
+                    "cta": "Book a call",
+                    "ctaUrl": "/contact/"
+                },
+                {
+                    "for": "For a live site",
+                    "title": "Ongoing care",
+                    "text": "Updates, fixes and small improvements on a regular schedule.",
+                    "points": [
+                        "Updates and backups handled",
+                        "A set amount of development time",
+                        "One point of contact"
+                    ],
+                    "cta": "Ask about care plans",
+                    "ctaUrl": "/contact/"
+                },
+                {
+                    "for": "For agencies",
+                    "title": "Development partner",
+                    "text": "Your design, our WordPress build, delivered to your process.",
+                    "points": [
+                        "Builds from Figma or your files",
+                        "Fits your project tools",
+                        "Ongoing capacity when you need it"
+                    ],
+                    "cta": "Talk to us",
+                    "ctaUrl": "/contact/"
+                }
+            ]
+        }
+    },
+    "render": "file:./render.php"
+}

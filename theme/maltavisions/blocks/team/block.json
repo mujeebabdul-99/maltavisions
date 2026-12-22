@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mv/team",
+  "title": "MV · Team",
+  "category": "maltavisions",
+  "icon": "groups",
+  "description": "About page team portraits. Native Gutenberg block (no ACF).",
+  "textdomain": "maltavisions",
+  "style": "mv-about-hero-style",
+  "editorScript": "file:./index.js",
+  "supports": {
+    "anchor": true,
+    "align": false,
+    "html": false,
+    "customClassName": false,
+    "color": false,
+    "spacing": false,
+    "typography": false,
+    "multiple": false
+  },
+  "attributes": {
+    "eyebrow": { "type": "string", "default": "Our team" },
+    "members": {
+      "type": "array",
+      "default": [
+        { "name": "Usama Tasawar", "role": "Snr WordPress Developer", "image": "usama.png", "initials": "UT" },
+        { "name": "Hamid Ali Malik", "role": "SEO Specialist", "image": "hamid.jpeg", "initials": "HM" },
+        { "name": "Abdul Mujeeb", "role": "Designer / Developer, Brand Designer, Product Designer", "image": "mujeeb.png", "initials": "AM" },
+        { "name": "Muhammad Anees", "role": "Custom WordPress Developer", "image": "anees.jpeg", "initials": "MA" },
+        { "name": "Hamza Tasawar", "role": "Full-Stack Developer for Web Solutions", "image": "hamza.png", "initials": "HT" },
+        { "name": "Nafees Tahir", "role": "WordPress Theme & Plugin Developer", "image": "nafees.jpeg", "initials": "NT" },
+        { "name": "Muhammad Ammad", "role": "SEO & Digital Marketing Expert", "image": "ammad.jpg", "initials": "MA" },
+        { "name": "Muzzamil Islam", "role": "WordPress Developer | Quality Assurance", "image": "muzzamil.jpg", "initials": "MI" }
+      ]
+    }
+  },
+  "render": "file:./render.php"
+}

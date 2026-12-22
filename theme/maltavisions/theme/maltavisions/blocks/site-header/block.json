@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 2,
+  "name": "mv/site-header",
+  "title": "MV · Site header + menu",
+  "category": "maltavisions",
+  "icon": "menu",
+  "description": "Header bar and fullscreen menu. Used in the header template part.",
+  "textdomain": "maltavisions",
+  "supports": {
+    "anchor": true,
+    "align": false,
+    "html": false,
+    "customClassName": false,
+    "color": false,
+    "spacing": false,
+    "typography": false,
+    "mode": false,
+    "multiple": false,
+    "inserter": false
+  },
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "render": "file:./render.php"
+}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Privacy policy | MaltaVisions</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/mv/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;display=swap">
+<style>
+body{margin:0;background:#141312}
+a{color:inherit}a:hover{color:inherit}
+/* ===== LEGAL template — one layout for Privacy policy and Terms of service (switch at the top) ===== */
+.lg-hero.pg-hero{padding-bottom:clamp(40px,5vw,72px)}
+.lg-switch{display:inline-flex;gap:4px;margin:32px 0 0;padding:4px;border:1px solid rgba(246,242,236,.18);border-radius:999px}
+.lg-switch button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:none;color:var(--mist-300,#b8b1a7);font:500 15px/1 var(--mv-body);cursor:pointer;transition:background-color .2s,color .2s}
+.lg-switch button[aria-pressed="true"]{background:var(--paper-50,#f6f2ec);color:var(--ink-900,#171513)}
+.lg-meta{display:flex;flex-wrap:wrap;gap:8px 32px;margin:24px 0 0;color:var(--mist-300,#b8b1a7);font:400 15px/1.5 var(--mv-body)}
+.lg-meta b{color:var(--paper-50,#f6f2ec);font-weight:600}
+.lg-body{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2.4fr);gap:clamp(40px,6vw,112px);align-items:start}
+.lg-toc{position:sticky;top:32px}
+.lg-toc p{margin:0 0 14px;color:var(--ink-600,#5a544d);font:600 13px/1.25 var(--mv-body);letter-spacing:.16em;text-transform:uppercase}
+.lg-toc ol{margin:0;padding:0;list-style:none;border-left:2px solid var(--line-light,#d8d0c4);counter-reset:t}
+.lg-toc li{counter-increment:t}
+.lg-toc a,.lg-toc a:hover{display:flex;align-items:center;gap:12px;min-height:44px;margin-left:-2px;padding-left:18px;border-left:2px solid transparent;color:var(--ink-600,#5a544d);font:500 15px/1.3 var(--mv-body);text-decoration:none}
+.lg-toc a::before{content:counter(t,decimal-leading-zero);color:var(--coral-700,#b9381f);font:600 12px/1 var(--mv-body);font-variant-numeric:tabular-nums}
+.lg-toc a:hover{color:var(--ink-900,#171513);border-left-color:var(--coral-700,#b9381f)}
+.lg-doc{max-width:72ch}
+.lg-sum{margin:0 0 clamp(40px,5vw,64px);padding:24px 28px;border-radius:22px;background:var(--ink-900,#171513);color:var(--paper-50,#f6f2ec);font:500 18px/1.55 var(--mv-body)}
+.lg-sum b{display:block;margin-bottom:6px;color:var(--mv-accent);font:600 12px/1.3 var(--mv-body);letter-spacing:.16em;text-transform:uppercase}
+.lg-sec{padding:0 0 40px;scroll-margin-top:24px}
+.lg-sec+.lg-sec{padding-top:40px;border-top:1px solid var(--line-light,#d8d0c4)}
+.lg-sec h2{display:flex;align-items:baseline;gap:16px;margin:0;font:700 clamp(28px,2.8vw,40px)/1.05 var(--mv-display);letter-spacing:-.03em}
+.lg-sec h2 span{color:var(--coral-700,#b9381f);font:600 14px/1 var(--mv-body);font-variant-numeric:tabular-nums}
+.lg-sec p{margin:16px 0 0;color:var(--ink-600,#5a544d);font:400 17px/1.7 var(--mv-body)}
+.lg-help{margin:16px 0 0;padding:14px 18px;border:1.5px dashed rgba(185,56,31,.45);border-radius:14px;color:var(--coral-700,#b9381f);font:500 15px/1.5 var(--mv-body)}
+.lg-contact{margin-top:24px}
+@media (max-width:899px){.lg-body{grid-template-columns:1fr}.lg-toc{position:static}}
+</style>
+</helmet>
+<div class="mv-page">
+<dc-import name="SiteHeader" current="none" hint-size="100%,104px"></dc-import>
+
+<main id="main">
+<section class="pg-hero lg-hero" aria-labelledby="lg-title">
+<div class="mv-wrap">
+<p class="pg-eyebrow">Legal</p>
+<h1 class="pg-h1" id="lg-title">{{doc.title}}</h1>
+<div class="lg-switch" role="group" aria-label="Choose a document">
+<button type="button" aria-pressed="{{privacyPressed}}" onClick="{{showPrivacy}}">Privacy policy</button>
+<button type="button" aria-pressed="{{termsPressed}}" onClick="{{showTerms}}">Terms of service</button>
+</div>
+<p class="lg-meta"><span><b>Last updated:</b> <em class="pg-ph">[Date]</em></span><span><b>Applies to:</b> maltavisions.com</span></p>
+</div>
+</section>
+
+<section class="pg-sec pg-sec--paper" aria-label="{{doc.title}}">
+<div class="mv-wrap lg-body">
+<nav class="lg-toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<sc-for list="{{doc.sections}}" as="s" hint-placeholder-count="6">
+<li><a href="{{s.href}}">{{s.h}}</a></li>
+</sc-for>
+</ol>
+</nav>
+<div class="lg-doc">
+<p class="lg-sum"><b>In short</b>{{doc.sum}}</p>
+<sc-for list="{{doc.sections}}" as="s" hint-placeholder-count="6">
+<section class="lg-sec" id="{{s.id}}" aria-labelledby="{{s.hid}}">
+<h2 id="{{s.hid}}"><span aria-hidden="true">{{s.num}}</span>{{s.h}}</h2>
+<p>{{s.p}}</p>
+<p class="lg-help">[Legal text for this section, supplied or approved by your legal adviser.]</p>
+</section>
+</sc-for>
+<a class="mv-btn mv-btn--ink lg-contact" href="mailto:hello@maltavisions.com">Questions? hello@maltavisions.com</a>
+</div>
+</div>
+</section>
+</main>
+
+<dc-import name="SiteFooter" hint-size="100%,980px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startDoc":{"editor":"enum","default":"privacy","options":["privacy","terms"]},"$preview":{"width":1440,"height":3900}}'>
+class Component extends DCLogic {
+  docs() {
+    return {
+      privacy: { title: 'Privacy policy',
+        sum: 'What we collect when you use this site or contact us, why we collect it, and how you can see or delete it.',
+        sections: [
+          { h: 'Who we are', p: 'Who runs this website and how to reach us about your data.' },
+          { h: 'What we collect', p: 'The details you send through the contact form, and basic technical data from your visit.' },
+          { h: 'How we use it', p: 'To reply to your enquiry, arrange a call and run this website. Nothing else.' },
+          { h: 'Cookies and analytics', p: 'Which cookies this site sets, what they do and how to turn them off.' },
+          { h: 'How long we keep it', p: 'How long enquiries and project emails are stored before they are deleted.' },
+          { h: 'Your rights', p: 'How to ask for a copy of your data, correct it or have it removed.' }
+        ] },
+      terms: { title: 'Terms of service',
+        sum: 'The rules for using this website. Project work is covered by the written agreement for that project.',
+        sections: [
+          { h: 'Using this website', p: 'What you can and cannot do with the content on this site.' },
+          { h: 'Our content', p: 'Who owns the text, images and code shown here, including client work shown with permission.' },
+          { h: 'Links to other sites', p: 'We link to client sites and tools we use, but we are not responsible for their content.' },
+          { h: 'Liability', p: 'The limits of our responsibility for how this website is used.' },
+          { h: 'Changes to these terms', p: 'How and when we update these terms, and where to find the latest version.' },
+          { h: 'Governing law', p: 'Which country’s law applies to these terms.' }
+        ] }
+    };
+  }
+  renderVals() {
+    const st = this.state || {};
+    const which = st.doc || (this.props.startDoc === 'terms' ? 'terms' : 'privacy');
+    const d = this.docs()[which];
+    const pad = (n) => (n < 10 ? '0' : '') + n;
+    return {
+      doc: { ...d, sections: d.sections.map((s, i) => ({ ...s, num: pad(i + 1), id: which + '-' + (i + 1), hid: which + '-h-' + (i + 1), href: '#' + which + '-' + (i + 1) })) },
+      privacyPressed: String(which === 'privacy'),
+      termsPressed: String(which === 'terms'),
+      showPrivacy: () => this.setState({ doc: 'privacy' }),
+      showTerms: () => this.setState({ doc: 'terms' })
+    };
+  }
+}
+</script>
+</body>
+</html>

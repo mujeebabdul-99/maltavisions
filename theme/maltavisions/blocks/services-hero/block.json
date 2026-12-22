@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mv/services-hero",
+  "title": "MV · Services hero",
+  "category": "maltavisions",
+  "icon": "admin-tools",
+  "description": "Services page hero and jump links. Native Gutenberg block (no ACF).",
+  "textdomain": "maltavisions",
+  "style": "file:./style.css",
+  "editorScript": "file:./index.js",
+  "supports": {
+    "anchor": true,
+    "align": false,
+    "html": false,
+    "customClassName": false,
+    "color": false,
+    "spacing": false,
+    "typography": false,
+    "multiple": false
+  },
+  "attributes": {
+    "eyebrow": { "type": "string", "default": "Services" },
+    "titleBefore": { "type": "string", "default": "Three things, done" },
+    "titleEm": { "type": "string", "default": "properly." },
+    "lede": {
+      "type": "string",
+      "default": "WordPress, custom websites and AI. We keep the list short so each one gets our full attention, from the first call to launch and beyond."
+    },
+    "jumps": {
+      "type": "array",
+      "default": [
+        { "num": "01", "label": "WordPress", "href": "#sv-pillars" },
+        { "num": "02", "label": "Custom websites", "href": "#sv-pillars" },
+        { "num": "03", "label": "AI", "href": "#sv-pillars" }
+      ]
+    }
+  },
+  "render": "file:./render.php"
+}

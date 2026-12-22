@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>About | MaltaVisions</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/mv/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;display=swap">
+<style>
+body{margin:0;background:#141312}
+a{color:inherit}a:hover{color:inherit}
+/* ===== ABOUT — statement, principles (interactive list), founder, clients =====
+   Knobs (scoped to .ab): --ab-radius corners */
+.ab{--ab-radius:28px;--ab-line:rgba(246,242,236,.12)}
+.ab-glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:clamp(48px,6vw,88px) 0 0;padding:0;list-style:none;border-top:1px solid var(--ab-line)}
+.ab-glance li{padding:22px 24px 0 0}
+.ab-glance li+li{padding-left:24px;border-left:1px solid var(--ab-line)}
+.ab-glance b{display:block;font:700 clamp(36px,4vw,60px)/1 var(--mv-display);letter-spacing:-.04em}
+.ab-glance span{display:block;margin-top:10px;color:var(--mist-300,#b8b1a7);font:400 15px/1.45 var(--mv-body)}
+/* statement */
+.ab-statement{margin:0;max-width:24ch;font:600 clamp(34px,4.6vw,68px)/1.08 var(--mv-display);letter-spacing:-.035em;color:rgba(23,21,19,.32);text-wrap:balance}
+.ab-statement strong{color:var(--ink-900,#171513);font-weight:600}
+/* principles: one open at a time */
+.ab-rules{margin:clamp(40px,5vw,72px) 0 0;padding:0;list-style:none;border-top:1px solid var(--ab-line)}
+.ab-rule{border-bottom:1px solid var(--ab-line)}
+.ab-rule h3{margin:0}
+.ab-q{display:grid;grid-template-columns:72px minmax(0,1fr) 48px;align-items:center;gap:24px;width:100%;min-height:44px;padding:28px 0;border:0;background:none;color:var(--paper-50,#f6f2ec);text-align:left;cursor:pointer}
+.ab-n{color:var(--mist-300,#b8b1a7);font:500 15px/1 var(--mv-body);font-variant-numeric:tabular-nums}
+.ab-t{font:700 clamp(32px,4.4vw,64px)/1 var(--mv-display);letter-spacing:-.04em;transition:color .2s,transform .35s var(--mv-ease)}
+.ab-q:hover .ab-t{transform:translateX(8px)}
+.ab-rule.is-open .ab-t{color:var(--mv-accent)}
+.ab-icon{position:relative;justify-self:end;width:44px;height:44px;border:1px solid rgba(246,242,236,.24);border-radius:50%;transition:transform .35s var(--mv-ease),background-color .2s}
+.ab-icon::before,.ab-icon::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.75px;margin:-.875px 0 0 -7px;background:currentColor;border-radius:1px}
+.ab-icon::after{transform:rotate(90deg)}
+.ab-rule.is-open .ab-icon{transform:rotate(45deg);background:var(--mv-accent);border-color:var(--mv-accent);color:var(--ink-900,#171513)}
+.ab-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--mv-ease)}
+.ab-rule.is-open .ab-a{grid-template-rows:1fr}
+.ab-a>div{overflow:hidden}
+.ab-a p{margin:0;padding:0 0 32px 96px;max-width:calc(60ch + 96px);color:var(--mist-300,#b8b1a7);font:400 clamp(17px,1.4vw,20px)/1.6 var(--mv-body)}
+/* founder */
+.ab-founder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(32px,5vw,80px);align-items:center}
+.ab-photo{position:relative;display:grid;place-items:center;aspect-ratio:4/5;padding:12px;border-radius:var(--ab-radius);background:var(--ink-900,#171513)}
+.ab-photo-in{display:grid;place-items:center;width:100%;height:100%;border:1.5px dashed rgba(246,242,236,.22);border-radius:calc(var(--ab-radius) - 12px);color:var(--mist-300,#b8b1a7);text-align:center}
+.ab-initials{display:block;font:700 clamp(80px,9vw,140px)/1 var(--mv-display);letter-spacing:-.05em;color:var(--mv-accent)}
+.ab-photo-in small{display:block;margin-top:12px;font:500 14px/1.4 var(--mv-body)}
+.ab-note{margin:24px 0 0;font:600 clamp(26px,2.8vw,40px)/1.2 var(--mv-display);letter-spacing:-.025em}
+.ab-who{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px}
+.ab-who b{display:block;font:600 18px/1.3 var(--mv-body)}
+.ab-who span{display:block;color:var(--ink-600,#5a544d);font:400 15px/1.4 var(--mv-body)}
+/* clients */
+.ab-clients{display:flex;flex-wrap:wrap;gap:8px 0;margin:clamp(32px,4vw,56px) 0 0;padding:0;list-style:none}
+.ab-clients li{font:700 clamp(40px,6.4vw,104px)/1.05 var(--mv-display);letter-spacing:-.045em}
+.ab-clients li:not(:last-child)::after{content:"/";margin:0 .3em;color:var(--mv-accent);font-weight:400}
+.ab-clients a,.ab-clients a:hover{text-decoration:none;transition:color .2s}
+.ab-clients a:hover{color:var(--mv-accent)}
+@media (max-width:999px){.ab-glance{grid-template-columns:1fr 1fr}.ab-glance li:nth-child(3){padding-left:0;border-left:0}.ab-founder{grid-template-columns:1fr}.ab-photo{max-width:420px}}
+@media (max-width:599px){.ab-glance{grid-template-columns:1fr}.ab-glance li+li{padding-left:0;border-left:0}.ab-q{grid-template-columns:40px minmax(0,1fr) 44px;gap:12px}.ab-a p{padding-left:52px}}
+@media (prefers-reduced-motion:reduce){.ab-a,.ab-t,.ab-icon{transition:none}}
+</style>
+</helmet>
+<div class="mv-page ab">
+<dc-import name="SiteHeader" current="About" hint-size="100%,104px"></dc-import>
+
+<main id="main">
+<section class="pg-hero" aria-labelledby="ab-title">
+<div class="mv-wrap">
+<p class="pg-eyebrow">About MaltaVisions</p>
+<h1 class="pg-h1" id="ab-title">We build websites people can <em>actually run.</em></h1>
+<p class="pg-lede">MaltaVisions is a web development studio for WordPress, custom websites and AI. We work with businesses and agencies, and we build our own products too.</p>
+<ul class="ab-glance" aria-label="At a glance">
+<li><b class="pg-ph">[Year]</b><span>Founded</span></li>
+<li><b class="pg-ph">[00+]</b><span>Projects delivered</span></li>
+<li><b>3</b><span>Core services: WordPress, custom websites, AI</span></li>
+<li><b>1</b><span>Product of our own: Easy Social Feed</span></li>
+</ul>
+</div>
+</section>
+
+<section class="pg-sec pg-sec--paper" aria-label="Our approach">
+<div class="mv-wrap">
+<p class="pg-eyebrow">Why we exist</p>
+<p class="ab-statement" style="margin-top: 28px">Too many websites look great at launch and <strong>become a burden a month later.</strong> We build sites that your team can <strong>edit, grow and keep fast,</strong> long after we hand over the keys.</p>
+</div>
+</section>
+
+<section class="pg-sec" aria-labelledby="ab-rules-title">
+<div class="mv-wrap">
+<div class="pg-intro">
+<div>
+<p class="pg-eyebrow">How we work</p>
+<h2 class="pg-h2" id="ab-rules-title">Four things we always do.</h2>
+</div>
+<p>They shape every project, whatever its size.</p>
+</div>
+<ul class="ab-rules">
+<sc-for list="{{rules}}" as="r" hint-placeholder-count="4">
+<li class="{{r.cls}}">
+<h3><button class="ab-q" type="button" aria-expanded="{{r.expanded}}" aria-controls="{{r.id}}" onClick="{{r.toggle}}"><span class="ab-n" aria-hidden="true">{{r.num}}</span><span class="ab-t">{{r.t}}</span><span class="ab-icon" aria-hidden="true"></span></button></h3>
+<div class="ab-a" id="{{r.id}}" role="region"><div><p>{{r.d}}</p></div></div>
+</li>
+</sc-for>
+</ul>
+</div>
+</section>
+
+<section class="pg-sec pg-sec--paper" aria-labelledby="ab-founder-title">
+<div class="mv-wrap ab-founder">
+<div class="ab-photo">
+<div class="ab-photo-in"><div><span class="ab-initials" aria-hidden="true">SJ</span><small>[Portrait of Sajid]</small></div></div>
+</div>
+<div>
+<p class="pg-eyebrow" id="ab-founder-title">A note from our founder</p>
+<p class="ab-note"><em class="pg-ph">[Two or three sentences from Sajid: why he started MaltaVisions and what clients can expect from working with the team.]</em></p>
+<div class="ab-who">
+<div><b>Sajid Javed</b><span>Founder &amp; CEO, MaltaVisions</span></div>
+<a class="mv-btn mv-btn--line" href="https://pk.linkedin.com/in/sajid-javed">Connect on LinkedIn</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="pg-sec" aria-labelledby="ab-clients-title">
+<div class="mv-wrap">
+<p class="pg-eyebrow" id="ab-clients-title">Some of the teams we’ve built for</p>
+<ul class="ab-clients">
+<li><a href="CaseStudyPage.dc.html">Guardian Angel</a></li>
+<li><a href="https://necmusic.edu/">New England Conservatory</a></li>
+<li><a href="https://maltavisions.com/portfolio/fair-wave/">Fairwave</a></li>
+<li><a href="WorkPage.dc.html">SpecterAI</a></li>
+</ul>
+<div class="pg-actions" style="margin-top: 48px"><a class="mv-btn mv-btn--ghost" href="WorkPage.dc.html">See all work<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></div>
+</div>
+</section>
+
+<dc-import name="ContactSection" hint-size="100%,940px"></dc-import>
+</main>
+
+<dc-import name="SiteFooter" hint-size="100%,980px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5800}}'>
+class Component extends DCLogic {
+  data() {
+    return [
+      { t: 'Speak plainly', d: 'No jargon and no vague estimates. You always know what we are doing, why, and what it costs before it happens.' },
+      { t: 'Build for editing', d: 'Every page is made from blocks and fields your team can change safely, without breaking the design.' },
+      { t: 'Ship in stages', d: 'You review on a staging site at each step, so feedback lands early and launch day has no surprises.' },
+      { t: 'Stay after launch', d: 'Updates, fixes and new features when you need them. The relationship does not end at go-live.' }
+    ];
+  }
+  renderVals() {
+    const st = this.state || {};
+    const open = st.open != null ? st.open : 0;
+    return {
+      rules: this.data().map((r, i) => ({
+        ...r,
+        num: '0' + (i + 1),
+        id: 'ab-rule-' + (i + 1),
+        cls: i === open ? 'ab-rule is-open' : 'ab-rule',
+        expanded: String(i === open),
+        toggle: () => this.setState({ open: open === i ? -1 : i })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

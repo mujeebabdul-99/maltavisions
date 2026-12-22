@@ -1,0 +1,200 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "mv/plugin-pricing",
+    "title": "MV · Plugin pricing",
+    "category": "maltavisions",
+    "icon": "cart",
+    "description": "Floating Links plans. Native Gutenberg block (no ACF).",
+    "textdomain": "maltavisions",
+    "style": "file:./style.css",
+    "editorScript": "file:./index.js",
+    "supports": {
+        "anchor": true,
+        "align": false,
+        "html": false,
+        "customClassName": false,
+        "color": false,
+        "spacing": false,
+        "typography": false,
+        "multiple": false
+    },
+    "attributes": {
+        "eyebrow": {
+            "type": "string",
+            "default": "Plugin"
+        },
+        "titleBefore": {
+            "type": "string",
+            "default": "Floating"
+        },
+        "titleEm": {
+            "type": "string",
+            "default": "Links."
+        },
+        "lede": {
+            "type": "string",
+            "default": "Floating back to top, go to bottom, next, previous and random post links on post pages. It works with custom post types too."
+        },
+        "planEyebrow": {
+            "type": "string",
+            "default": "Pricing"
+        },
+        "planTitle": {
+            "type": "string",
+            "default": "Pick a plan."
+        },
+        "planIntro": {
+            "type": "string",
+            "default": "Pay monthly, pay annually, or once."
+        },
+        "saveLabel": {
+            "type": "string",
+            "default": "Save up to 74%"
+        },
+        "defaultBilling": {
+            "type": "string",
+            "default": "monthly"
+        },
+        "defaultSites": {
+            "type": "string",
+            "default": "10"
+        },
+        "freeName": {
+            "type": "string",
+            "default": "Free"
+        },
+        "freeCta": {
+            "type": "string",
+            "default": "Download"
+        },
+        "freeUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "proName": {
+            "type": "string",
+            "default": "Professional"
+        },
+        "proBadge": {
+            "type": "string",
+            "default": "Featured"
+        },
+        "proCta": {
+            "type": "string",
+            "default": "Get Started"
+        },
+        "proUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "freeFeatures": {
+            "type": "array",
+            "default": [
+                "Next post link",
+                "Previous post link",
+                "Random post link",
+                "Back to top",
+                "Advanced Hardening Features",
+                "Go to bottom",
+                "Copy current url icon",
+                "Post data of next,previous and random",
+                "Links to navigate in same category",
+                "Show on specific posts and pages",
+                "Easily show and hide specific icons",
+                "Advanced design settings",
+                "Select icon from available lists"
+            ]
+        },
+        "proFeatures": {
+            "type": "array",
+            "default": [
+                "Next post link",
+                "Previous post link",
+                "Random post link",
+                "Back to top",
+                "Go to bottom",
+                "Copy current url icon",
+                "Post data of next,previous and random",
+                "Featured image of next,previous and random post",
+                "Show on specific posts and pages",
+                "Easily show and hide specific icons",
+                "Advanced design settings",
+                "Select icon from available lists",
+                "Reorder the icons position using drag and drop",
+                "Hide on load",
+                "Show after % scroll from top"
+            ]
+        },
+        "prices": {
+            "type": "array",
+            "default": [
+                {
+                    "billing": "monthly",
+                    "sites": "1",
+                    "was": "$19.99",
+                    "now": "$12.99",
+                    "period": "/ month"
+                },
+                {
+                    "billing": "monthly",
+                    "sites": "5",
+                    "was": "$18.99",
+                    "now": "$15.99",
+                    "period": "/ month"
+                },
+                {
+                    "billing": "monthly",
+                    "sites": "10",
+                    "was": "$29.99",
+                    "now": "$19.99",
+                    "period": "/ month"
+                },
+                {
+                    "billing": "annually",
+                    "sites": "1",
+                    "was": "$99.99",
+                    "now": "$79.99",
+                    "period": "/ year"
+                },
+                {
+                    "billing": "annually",
+                    "sites": "5",
+                    "was": "$199.99",
+                    "now": "$129.99",
+                    "period": "/ year"
+                },
+                {
+                    "billing": "annually",
+                    "sites": "10",
+                    "was": "$299.99",
+                    "now": "$199.99",
+                    "period": "/ year"
+                },
+                {
+                    "billing": "lifetime",
+                    "sites": "1",
+                    "was": "$299.99",
+                    "now": "$199.99",
+                    "period": "/ lifetime"
+                },
+                {
+                    "billing": "lifetime",
+                    "sites": "5",
+                    "was": "$499.99",
+                    "now": "$299.99",
+                    "period": "/ lifetime"
+                },
+                {
+                    "billing": "lifetime",
+                    "sites": "10",
+                    "was": "$999.99",
+                    "now": "$499.99",
+                    "period": "/ lifetime"
+                }
+            ]
+        }
+    },
+    "render": "file:./render.php",
+    "viewScript": "file:./view.js"
+}

@@ -1,0 +1,14 @@
+<fieldset class="ct-fieldset">
+<legend class="ct-legend">What would you like to build?</legend>
+[checkbox service exclusive class:ct-chips use_label_element "A website" "An online store" "A custom plugin" "An AI feature" "Something else"]
+</fieldset>
+<div class="ct-row">
+<div><label class="ct-label" for="ct-name">Your name</label>[text* your-name id:ct-name class:ct-input autocomplete:name placeholder "Jane Smith"]</div>
+<div><label class="ct-label" for="ct-email">Email</label>[email* your-email id:ct-email class:ct-input autocomplete:email placeholder "jane@company.com"]</div>
+</div>
+<div><label class="ct-label" for="ct-site">Website <span class="ct-opt">(optional)</span></label>[text website id:ct-site class:ct-input placeholder "company.com"]</div>
+<div><label class="ct-label" for="ct-msg">About your project</label>[textarea* message x2 id:ct-msg class:ct-area placeholder "A few lines about what you need and when."]</div>
+<div class="ct-submit">
+<p class="ct-note">We will reply by email to arrange a call.</p>
+<button class="ct-btn" type="submit">Book a call<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>

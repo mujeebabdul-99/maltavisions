@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mv/contact",
+  "title": "MV \u00b7 Contact",
+  "category": "maltavisions",
+  "icon": "email",
+  "description": "Book a call band with a Contact Form 7 form. Native Gutenberg block (no ACF).",
+  "textdomain": "maltavisions",
+  "editorScript": "file:./index.js",
+  "style": "file:./style.css",
+  "viewScript": "file:./view.js",
+  "supports": {
+    "anchor": true,
+    "align": false,
+    "html": false,
+    "customClassName": false,
+    "color": false,
+    "spacing": false,
+    "typography": false,
+    "multiple": false
+  },
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "lede": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "formId": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "render": "file:./render.php"
+}

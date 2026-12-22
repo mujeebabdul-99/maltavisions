@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mv/about-hero",
+  "title": "MV · About hero",
+  "category": "maltavisions",
+  "icon": "admin-users",
+  "description": "About page hero and at-a-glance figures. Native Gutenberg block (no ACF).",
+  "textdomain": "maltavisions",
+  "style": "file:./style.css",
+  "editorScript": "file:./index.js",
+  "supports": {
+    "anchor": true,
+    "align": false,
+    "html": false,
+    "customClassName": false,
+    "color": false,
+    "spacing": false,
+    "typography": false,
+    "multiple": false
+  },
+  "attributes": {
+    "eyebrow": { "type": "string", "default": "About MaltaVisions" },
+    "titleBefore": { "type": "string", "default": "We build websites people can" },
+    "titleEm": { "type": "string", "default": "actually run." },
+    "lede": {
+      "type": "string",
+      "default": "MaltaVisions is a web development studio for WordPress, custom websites and AI. We work with businesses and agencies, and we build our own products too."
+    },
+    "glance": {
+      "type": "array",
+      "default": [
+        { "value": "13+", "label": "Years of experience", "placeholder": false },
+        { "value": "120+", "label": "Successful projects", "placeholder": false },
+        { "value": "30,000+", "label": "Easy Social Feed downloads", "placeholder": false },
+        { "value": "5/5", "label": "Star ratings", "placeholder": false }
+      ]
+    }
+  },
+  "render": "file:./render.php"
+}

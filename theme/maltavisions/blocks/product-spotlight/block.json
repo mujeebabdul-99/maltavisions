@@ -1,0 +1,76 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mv/product-spotlight",
+  "title": "MV \u00b7 Product spotlight",
+  "category": "maltavisions",
+  "icon": "star-filled",
+  "description": "Easy Social Feed feature tour. Native Gutenberg block (no ACF).",
+  "textdomain": "maltavisions",
+  "editorScript": "file:./index.js",
+  "style": "file:./style.css",
+  "supports": {
+    "anchor": true,
+    "align": false,
+    "html": false,
+    "customClassName": false,
+    "color": false,
+    "spacing": false,
+    "typography": false,
+    "multiple": true
+  },
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "lede": {
+      "type": "string"
+    },
+    "networksLabel": {
+      "type": "string"
+    },
+    "networks": {
+      "type": "array"
+    },
+    "tourLabel": {
+      "type": "string"
+    },
+    "features": {
+      "type": "array"
+    },
+    "primaryLabel": {
+      "type": "string"
+    },
+    "primaryUrl": {
+      "type": "string"
+    },
+    "secondaryLabel": {
+      "type": "string"
+    },
+    "secondaryUrl": {
+      "type": "string"
+    },
+    "image": {
+      "type": "string"
+    },
+    "imageAlt": {
+      "type": "string"
+    },
+    "imageId": {
+      "type": "number",
+      "default": 0
+    },
+    "width": {
+      "type": "number",
+      "default": 0
+    },
+    "height": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "render": "file:./render.php"
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mv/ai-case-study",
+  "title": "MV \u00b7 AI case study",
+  "category": "maltavisions",
+  "icon": "lightbulb",
+  "description": "SpecterAI case study. Native Gutenberg block (no ACF).",
+  "textdomain": "maltavisions",
+  "editorScript": "file:./index.js",
+  "style": "file:./style.css",
+  "supports": {
+    "anchor": true,
+    "align": false,
+    "html": false,
+    "customClassName": false,
+    "color": false,
+    "spacing": false,
+    "typography": false,
+    "multiple": true
+  },
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "lede": {
+      "type": "string"
+    },
+    "kicker": {
+      "type": "string"
+    },
+    "kickerText": {
+      "type": "string"
+    },
+    "caseTitle": {
+      "type": "string"
+    },
+    "caseText": {
+      "type": "string"
+    },
+    "rolesLabel": {
+      "type": "string"
+    },
+    "roles": {
+      "type": "array"
+    },
+    "howLabel": {
+      "type": "string"
+    },
+    "steps": {
+      "type": "array"
+    },
+    "ctaLabel": {
+      "type": "string"
+    },
+    "ctaUrl": {
+      "type": "string"
+    },
+    "stageTag": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "render": "file:./render.php"
+}

@@ -1,0 +1,47 @@
+<section class="ct" id="contact" aria-labelledby="ct-title">
+<div class="ct-wrap">
+
+<div>
+<p class="ct-eyebrow">Contact</p>
+<h2 class="ct-h2" id="ct-title">Let’s talk about your project.</h2>
+<p class="ct-lede">Tell us a little about what you need. We will reply by email and arrange a call at a time that suits you.</p>
+<p class="ct-alt">Prefer email? <a href="mailto:hello@maltavisions.com">hello@maltavisions.com</a></p>
+</div>
+
+<div class="ct-card">
+
+<form class="ct-form" aria-label="Book a call">
+<fieldset class="ct-fieldset">
+<legend class="ct-legend">What would you like to build?</legend>
+<div class="ct-chips">
+<label class="ct-chip"><input type="radio" name="service" value="A website"><span>A website</span></label>
+<label class="ct-chip"><input type="radio" name="service" value="An online store"><span>An online store</span></label>
+<label class="ct-chip"><input type="radio" name="service" value="A custom plugin"><span>A custom plugin</span></label>
+<label class="ct-chip"><input type="radio" name="service" value="An AI feature"><span>An AI feature</span></label>
+<label class="ct-chip"><input type="radio" name="service" value="Something else"><span>Something else</span></label>
+</div>
+</fieldset>
+<div class="ct-row">
+<div><label class="ct-label" for="ct-name">Your name</label><input class="ct-input" id="ct-name" name="name" type="text" required placeholder="Jane Smith"></div>
+<div><label class="ct-label" for="ct-email">Email</label><input class="ct-input" id="ct-email" name="email" type="email" required placeholder="jane@company.com"></div>
+</div>
+<div><label class="ct-label" for="ct-site">Website <span class="ct-opt">(optional)</span></label><input class="ct-input" id="ct-site" name="website" type="text" placeholder="company.com"></div>
+<div><label class="ct-label" for="ct-msg">About your project</label><textarea class="ct-area" id="ct-msg" name="message" required placeholder="A few lines about what you need and when."></textarea></div>
+<div class="ct-submit">
+<p class="ct-note">We will reply by email to arrange a call.</p>
+<button class="ct-btn" type="submit">Book a call<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>
+</form>
+
+
+<div class="ct-done" role="status" hidden>
+<span class="ct-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m6 12.5 4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<h3>Thanks, <span data-ct-who></span>.</h3>
+<p>We have your message and will reply to <span data-ct-email></span> to arrange a call.</p>
+<button class="ct-reset" type="button">Send another message</button>
+</div>
+
+</div>
+
+</div>
+</section>

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mv/legal",
+  "title": "MV · Legal",
+  "category": "maltavisions",
+  "icon": "media-text",
+  "description": "Privacy policy and terms of service. Native Gutenberg block (no ACF).",
+  "textdomain": "maltavisions",
+  "style": "file:./style.css",
+  "editorScript": "file:./index.js",
+  "supports": {
+    "anchor": true,
+    "align": false,
+    "html": false,
+    "customClassName": false,
+    "color": false,
+    "spacing": false,
+    "typography": false,
+    "multiple": false
+  },
+  "attributes": {},
+  "render": "file:./render.php"
+}

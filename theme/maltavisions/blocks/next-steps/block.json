@@ -1,0 +1,57 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "mv/next-steps",
+    "title": "MV · Next steps",
+    "category": "maltavisions",
+    "icon": "editor-ol",
+    "description": "What happens after a contact message. Native Gutenberg block (no ACF).",
+    "textdomain": "maltavisions",
+    "style": "file:./style.css",
+    "editorScript": "file:./index.js",
+    "supports": {
+        "anchor": true,
+        "align": false,
+        "html": false,
+        "customClassName": false,
+        "color": false,
+        "spacing": false,
+        "typography": false,
+        "multiple": false
+    },
+    "attributes": {
+        "eyebrow": {
+            "type": "string",
+            "default": "After you send it"
+        },
+        "title": {
+            "type": "string",
+            "default": "What happens next."
+        },
+        "intro": {
+            "type": "string",
+            "default": "No sales sequence and no pressure. Just three simple steps to a clear plan."
+        },
+        "steps": {
+            "type": "array",
+            "default": [
+                {
+                    "when": "Step one",
+                    "title": "We reply",
+                    "text": "A real reply to your message, with a couple of questions if we need them."
+                },
+                {
+                    "when": "Step two",
+                    "title": "We talk",
+                    "text": "A short call to understand your goals, content and timing."
+                },
+                {
+                    "when": "Step three",
+                    "title": "You get a scope",
+                    "text": "A written scope of pages, features and next steps, so you can decide."
+                }
+            ]
+        }
+    },
+    "render": "file:./render.php"
+}

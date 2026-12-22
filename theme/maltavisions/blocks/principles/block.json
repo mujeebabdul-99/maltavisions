@@ -1,0 +1,49 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mv/principles",
+  "title": "MV · Principles",
+  "category": "maltavisions",
+  "icon": "list-view",
+  "description": "About page accordion. The first item starts open. Native Gutenberg block (no ACF).",
+  "textdomain": "maltavisions",
+  "style": "mv-about-hero-style",
+  "editorScript": "file:./index.js",
+  "supports": {
+    "anchor": true,
+    "align": false,
+    "html": false,
+    "customClassName": false,
+    "color": false,
+    "spacing": false,
+    "typography": false,
+    "multiple": false
+  },
+  "attributes": {
+    "eyebrow": { "type": "string", "default": "How we work" },
+    "title": { "type": "string", "default": "Four things we always do." },
+    "intro": { "type": "string", "default": "They shape every project, whatever its size." },
+    "rules": {
+      "type": "array",
+      "default": [
+        {
+          "title": "Speak plainly",
+          "text": "No jargon and no vague estimates. You always know what we are doing, why, and what it costs before it happens."
+        },
+        {
+          "title": "Build for editing",
+          "text": "Every page is made from blocks and fields your team can change safely, without breaking the design."
+        },
+        {
+          "title": "Ship in stages",
+          "text": "You review on a staging site at each step, so feedback lands early and launch day has no surprises."
+        },
+        {
+          "title": "Stay after launch",
+          "text": "Updates, fixes and new features when you need them. The relationship does not end at go-live."
+        }
+      ]
+    }
+  },
+  "render": "file:./render.php"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "mv-visual-diff",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "diff": "node visual-diff.mjs"
+  },
+  "dependencies": {
+    "pixelmatch": "^6.0.0",
+    "playwright": "^1.48.0",
+    "pngjs": "^7.0.0"
+  }
+}

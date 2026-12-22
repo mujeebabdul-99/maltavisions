@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site footer — inner pages</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/mv/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;display=swap">
+<style>
+body{margin:0}
+/* ===== Footer — same as the landing page footer, links point at the site pages ===== */
+.sf{--sf-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;--sf-body:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;background:var(--paper-50,#f6f2ec);color:var(--ink-900,#171513);font-family:var(--sf-body);-webkit-font-smoothing:antialiased}
+.sf *,.sf *::before,.sf *::after{box-sizing:border-box}
+.sf :focus-visible{outline:2px solid var(--coral-700,#b9381f);outline-offset:3px;border-radius:2px}
+.sf-wrap{max-width:1440px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
+.sf-top{padding-top:clamp(64px,9vw,128px)}
+.sf-lead{margin:0;max-width:12ch;font:700 clamp(36px,8.6vw,124px)/.92 var(--sf-display);letter-spacing:-.045em}
+.sf-mail,.sf-mail:hover{display:inline-block;margin-top:clamp(24px,3vw,40px);padding:4px 0;color:var(--ink-900,#171513);font:600 clamp(22px,3vw,40px)/1.2 var(--sf-display);letter-spacing:-.02em;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--coral-700,#b9381f);text-underline-offset:.22em;overflow-wrap:anywhere}
+.sf-mail:hover{text-decoration-thickness:4px}
+.sf-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:40px;margin-top:clamp(64px,8vw,112px);padding-top:40px;border-top:1px solid var(--line-light,#d8d0c4)}
+.sf-green{justify-self:end;align-self:start;line-height:0}
+.sf-green img{display:block;width:200px;height:auto}
+.sf-logo{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.sf-desc{margin:18px 0 0;max-width:40ch;color:var(--ink-600,#5a544d);font:400 16px/1.6 var(--sf-body)}
+.sf-group h2{margin:0 0 8px;color:var(--ink-600,#5a544d);font:600 13px/1.25 var(--sf-body);letter-spacing:.16em;text-transform:uppercase}
+.sf-group ul{list-style:none;margin:0;padding:0}
+.sf-group a,.sf-group a:hover{display:inline-flex;align-items:center;min-height:40px;color:var(--ink-900,#171513);font:500 16px/1.2 var(--sf-body);text-decoration:none}
+.sf-group a:hover{text-decoration:underline;text-decoration-color:var(--coral-700,#b9381f);text-underline-offset:5px}
+.sf-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:56px;padding:20px 0 28px;border-top:1px solid var(--line-light,#d8d0c4);color:var(--ink-600,#5a544d);font:400 14px/20px var(--sf-body)}
+.sf-bottom p{margin:0}
+.sf-bottom a,.sf-bottom a:hover{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink-900,#171513);font-weight:500;text-decoration:none}
+.sf-bottom svg{width:14px;height:14px}
+@media (max-width:899px){.sf-grid{grid-template-columns:1fr 1fr;gap:32px 24px}.sf-brand,.sf-green{grid-column:1/-1}.sf-green{justify-self:end}}
+@media (max-width:599px){.sf-lead{font-size:clamp(36px,11vw,64px)}}
+</style>
+</helmet>
+<footer class="sf">
+<div class="sf-wrap">
+<div class="sf-top">
+<h2 class="sf-lead">Have something in mind?</h2>
+<a class="sf-mail" href="mailto:hello@maltavisions.com">hello@maltavisions.com</a>
+</div>
+<div class="sf-grid">
+<div class="sf-brand">
+<a class="sf-logo" href="Main.dc.html" aria-label="MaltaVisions home"><dc-import name="Logo" word="#171513" logo-h="34px" hint-size="206px,34px"></dc-import></a>
+<p class="sf-desc">MaltaVisions designs and develops WordPress websites, custom websites and AI-assisted products.</p>
+</div>
+<nav class="sf-group" aria-labelledby="sf-nav">
+<h2 id="sf-nav">Navigate</h2>
+<ul>
+<li><a href="WorkPage.dc.html">Work</a></li>
+<li><a href="ServicesPage.dc.html">Services</a></li>
+<li><a href="ProductsPage.dc.html">Products</a></li>
+<li><a href="AboutPage.dc.html">About</a></li>
+<li><a href="ContactPage.dc.html">Contact</a></li>
+</ul>
+</nav>
+<nav class="sf-group" aria-labelledby="sf-legal">
+<h2 id="sf-legal">Legal</h2>
+<ul>
+<li><a href="LegalPage.dc.html">Privacy policy</a></li>
+<li><a href="LegalPage.dc.html">Terms of service</a></li>
+</ul>
+</nav>
+<a class="sf-green" href="https://www.thegreenwebfoundation.org/green-web-check/?url=maltavisions.com" target="_blank" rel="noopener noreferrer"><img decoding="async" src="https://app.greenweb.org/api/v3/greencheckimage/maltavisions.com?nocache=true" alt="This website runs on green hosting - verified by thegreenwebfoundation.org" width="200" height="95"></a>
+</div>
+<div class="sf-bottom">
+<p>© {{year}} MaltaVisions</p>
+<a href="#main">Back to top<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 14V3M3.5 7 8 2.5 12.5 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+</div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { year: new Date().getFullYear() };
+  }
+}
+</script>
+</body>
+</html>

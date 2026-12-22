@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page not found | MaltaVisions</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/mv/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;display=swap">
+<style>
+body{margin:0;background:#141312}
+a{color:inherit}a:hover{color:inherit}
+/* ===== 404 — the logo's M, drawn huge and broken apart ===== */
+.nf-main{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100vh - var(--mv-header-h));display:flex;align-items:center;padding:clamp(48px,6vw,96px) 0}
+.nf-m{position:absolute;z-index:-1;right:-3%;top:50%;width:min(42vw,620px);height:auto;transform:translateY(-50%);color:var(--mv-accent);opacity:.9}
+.nf-m path{fill:none;stroke:currentColor;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.nf-m .nf-off{opacity:.28;transform:translate(9px,-7px) rotate(7deg);transform-origin:52px 22px}
+.nf-code{margin:0;color:var(--mist-300,#b8b1a7);font:600 13px/1.25 var(--mv-body);letter-spacing:.16em;text-transform:uppercase}
+.nf-code b{color:var(--mv-accent);font-weight:600}
+.nf-h1{margin:24px 0 0;max-width:10ch;font:700 clamp(56px,9vw,144px)/.9 var(--mv-display);letter-spacing:-.045em}
+.nf-p{margin:28px 0 0;max-width:40ch;color:var(--mist-300,#b8b1a7);font:400 clamp(18px,1.5vw,21px)/1.55 var(--mv-body)}
+.nf-links{display:flex;flex-wrap:wrap;gap:8px;margin:40px 0 0;padding:0;list-style:none}
+.nf-links li:first-child{width:100%;margin-bottom:6px;color:var(--mist-300,#b8b1a7);font:500 14px/1.4 var(--mv-body)}
+@media (max-width:1199px){.nf-m{opacity:.22;right:-12%;width:70vw}}
+@media (max-width:599px){.nf-m{right:-40%;width:120vw}}
+</style>
+</helmet>
+<div class="mv-page">
+<dc-import name="SiteHeader" current="none" hint-size="100%,104px"></dc-import>
+
+<main id="main" class="nf-main">
+<svg class="nf-m" viewBox="-8 -8 80 80" aria-hidden="true" focusable="false">
+<path d="M2 2 62 62"></path>
+<path d="M2 62V19l20 20"></path>
+<path class="nf-off" d="M42 22 62 2v40"></path>
+</svg>
+<div class="mv-wrap" style="width: 100%">
+<p class="nf-code"><b>404</b> · Page not found</p>
+<h1 class="nf-h1">This page took a wrong turn.</h1>
+<p class="nf-p">The link may be old, or the page has moved. Here are a few places that definitely exist.</p>
+<ul class="nf-links">
+<li>Try one of these</li>
+<li><a class="mv-btn mv-btn--primary" href="Main.dc.html">Back to home<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></li>
+<li><a class="mv-btn mv-btn--ghost" href="WorkPage.dc.html">See our work</a></li>
+<li><a class="mv-btn mv-btn--ghost" href="ServicesPage.dc.html">Services</a></li>
+<li><a class="mv-btn mv-btn--ghost" href="ContactPage.dc.html">Contact us</a></li>
+</ul>
+</div>
+</main>
+
+<dc-import name="SiteFooter" hint-size="100%,980px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

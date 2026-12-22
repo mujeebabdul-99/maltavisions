@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mv/statement",
+  "title": "MV · Statement",
+  "category": "maltavisions",
+  "icon": "editor-quote",
+  "description": "About page statement. Wrap the dark words in <strong>. Native Gutenberg block (no ACF).",
+  "textdomain": "maltavisions",
+  "style": "mv-about-hero-style",
+  "editorScript": "file:./index.js",
+  "supports": {
+    "anchor": true,
+    "align": false,
+    "html": false,
+    "customClassName": false,
+    "color": false,
+    "spacing": false,
+    "typography": false,
+    "multiple": false
+  },
+  "attributes": {
+    "eyebrow": { "type": "string", "default": "Why we exist" },
+    "statement": {
+      "type": "string",
+      "default": "Too many websites look great at launch and <strong>become a burden a month later.</strong> We build sites that your team can <strong>edit, grow and keep fast,</strong> long after we hand over the keys."
+    }
+  },
+  "render": "file:./render.php"
+}

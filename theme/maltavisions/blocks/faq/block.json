@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mv/faq",
+  "title": "MV \u00b7 FAQ",
+  "category": "maltavisions",
+  "icon": "editor-help",
+  "description": "Accordion of questions. Native Gutenberg block (no ACF).",
+  "textdomain": "maltavisions",
+  "editorScript": "file:./index.js",
+  "style": "file:./style.css",
+  "supports": {
+    "anchor": true,
+    "align": false,
+    "html": false,
+    "customClassName": false,
+    "color": false,
+    "spacing": false,
+    "typography": false,
+    "multiple": false
+  },
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "lede": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array"
+    },
+    "openFirst": {
+      "type": "boolean"
+    }
+  },
+  "render": "file:./render.php"
+}

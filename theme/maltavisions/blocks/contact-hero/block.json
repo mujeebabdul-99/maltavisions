@@ -1,0 +1,68 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "mv/contact-hero",
+    "title": "MV · Contact hero",
+    "category": "maltavisions",
+    "icon": "email",
+    "description": "Contact page hero and three ways in. Native Gutenberg block (no ACF).",
+    "textdomain": "maltavisions",
+    "style": "file:./style.css",
+    "editorScript": "file:./index.js",
+    "supports": {
+        "anchor": true,
+        "align": false,
+        "html": false,
+        "customClassName": false,
+        "color": false,
+        "spacing": false,
+        "typography": false,
+        "multiple": false
+    },
+    "attributes": {
+        "eyebrow": {
+            "type": "string",
+            "default": "Contact"
+        },
+        "titleBefore": {
+            "type": "string",
+            "default": "Let’s"
+        },
+        "titleEm": {
+            "type": "string",
+            "default": "talk."
+        },
+        "lede": {
+            "type": "string",
+            "default": "Tell us what you are planning, or what is not working. Pick the way that suits you and a real person will reply."
+        },
+        "ways": {
+            "type": "array",
+            "default": [
+                {
+                    "icon": "calendar",
+                    "title": "Book a call",
+                    "text": "Fill in the short form below. We reply by email and arrange a time that suits you.",
+                    "href": "tel:+13025389153"
+                },
+                {
+                    "icon": "mail",
+                    "title": "Email us",
+                    "text": "hello@maltavisions.com. Attach a brief, a Figma link or anything that helps.",
+                    "href": "mailto:hello@maltavisions.com"
+                },
+                {
+                    "icon": "tool",
+                    "title": "Help with a live site",
+                    "text": "Updates, fixes or new features for a WordPress site that is already running.",
+                    "href": "/our-services/"
+                }
+            ]
+        },
+        "meta": {
+            "type": "array",
+            "default": []
+        }
+    },
+    "render": "file:./render.php"
+}

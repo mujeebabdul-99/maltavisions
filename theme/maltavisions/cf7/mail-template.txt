@@ -1,0 +1,16 @@
+To:       hello@maltavisions.com
+From:     MaltaVisions website <wordpress@[_site_url domain]>   (use an address on the site's own domain)
+Reply-To: [your-name] <[your-email]>
+Subject:  New project enquiry: [service] — [your-name]
+
+Message body:
+Name: [your-name]
+Email: [your-email]
+Website: [website]
+Wants to build: [service]
+
+About the project:
+[message]
+
+--
+Sent from the contact form on [_site_url]

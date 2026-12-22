@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guardian Angel case study | MaltaVisions</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/mv/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;display=swap">
+<style>
+body{margin:0;background:#141312}
+a{color:inherit}a:hover{color:inherit}
+/* ===== CASE STUDY template — knobs (scoped to .cs): --cs-tint project colour behind the screenshot · --cs-radius frame corners ===== */
+.cs{--cs-tint:#241314;--cs-glow:#d62b2b;--cs-radius:28px}
+.cs-back,.cs-back:hover{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-bottom:clamp(20px,3vw,36px);color:var(--mist-300,#b8b1a7);font:500 15px/1 var(--mv-body);text-decoration:none}
+.cs-back:hover{color:var(--paper-50,#f6f2ec)}
+.cs-back svg{width:16px;height:16px;transition:transform .25s var(--mv-ease)}
+.cs-back:hover svg{transform:translateX(-3px)}
+.cs-hero.pg-hero::before{background:radial-gradient(closest-side,rgba(214,43,43,.2),rgba(214,43,43,0))}
+.cs-h1{max-width:none}
+.cs-spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:clamp(40px,5vw,72px) 0 0;padding:0;border-top:1px solid rgba(246,242,236,.14)}
+.cs-spec div{padding:20px 24px 0 0}
+.cs-spec div+div{padding-left:24px;border-left:1px solid rgba(246,242,236,.14)}
+.cs-spec dt{margin:0;color:var(--mist-300,#b8b1a7);font:600 12px/1.3 var(--mv-body);letter-spacing:.16em;text-transform:uppercase}
+.cs-spec dd{margin:10px 0 0;font:500 17px/1.45 var(--mv-body)}
+.cs-spec a,.cs-spec a:hover{color:var(--paper-50,#f6f2ec);text-decoration:underline;text-decoration-color:var(--mv-accent);text-underline-offset:4px}
+/* framed screenshot, half over the dark hero, half over paper */
+.cs-stage{position:relative;background:linear-gradient(var(--charcoal-900,#141312) 50%,var(--paper-50,#f6f2ec) 50%)}
+.cs-frame{position:relative;padding:12px;border-radius:var(--cs-radius);background:var(--cs-tint);border:1px solid rgba(246,242,236,.14);box-shadow:0 50px 100px -50px rgba(0,0,0,.6)}
+.cs-frame::before{content:"";position:absolute;inset:-1px;border-radius:inherit;background:radial-gradient(60% 80% at 80% 0%,rgba(214,43,43,.35),rgba(214,43,43,0) 70%);opacity:.7;pointer-events:none}
+.cs-frame img{position:relative;width:100%;height:auto;aspect-ratio:1800/834;object-fit:cover;object-position:30% 0%;border-radius:calc(var(--cs-radius) - 12px)}
+/* body */
+.cs-body{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2.2fr);gap:clamp(40px,6vw,112px);align-items:start}
+.cs-side{position:sticky;top:32px;display:flex;flex-direction:column;gap:20px}
+.cs-side h2{margin:0;color:var(--ink-600,#5a544d);font:600 13px/1.25 var(--mv-body);letter-spacing:.16em;text-transform:uppercase}
+.cs-toc{margin:0;padding:0;list-style:none;border-left:2px solid var(--line-light,#d8d0c4)}
+.cs-toc a,.cs-toc a:hover{display:flex;align-items:center;min-height:44px;margin-left:-2px;padding:0 0 0 18px;border-left:2px solid transparent;color:var(--ink-600,#5a544d);font:500 16px/1.2 var(--mv-body);text-decoration:none}
+.cs-toc a:hover{color:var(--ink-900,#171513);border-left-color:var(--coral-700,#b9381f)}
+.cs-chapter+.cs-chapter{margin-top:clamp(64px,8vw,112px)}
+.cs-k{margin:0;color:var(--coral-700,#b9381f);font:600 13px/1.25 var(--mv-body);letter-spacing:.16em;text-transform:uppercase}
+.cs-h2{margin:14px 0 0;max-width:18ch;font:700 clamp(34px,4vw,60px)/1 var(--mv-display);letter-spacing:-.035em;text-wrap:balance}
+.cs-p{margin:22px 0 0;max-width:62ch;color:var(--ink-600,#5a544d);font:400 clamp(17px,1.35vw,19px)/1.65 var(--mv-body)}
+.cs-p strong{color:var(--ink-900,#171513);font-weight:600}
+.cs-feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:36px 0 0;padding:0;list-style:none;counter-reset:f}
+.cs-feat{position:relative;display:flex;flex-direction:column;gap:10px;min-height:260px;padding:26px;border:1px solid var(--line-light,#d8d0c4);border-radius:22px;background:#fffdf9;counter-increment:f;transition:transform .3s var(--mv-ease),box-shadow .3s}
+.cs-feat:hover{transform:translateY(-4px);box-shadow:0 30px 50px -36px rgba(23,21,19,.45)}
+.cs-feat::before{content:counter(f,decimal-leading-zero);display:inline-grid;place-items:center;width:40px;height:40px;margin-bottom:auto;border-radius:50%;background:var(--ink-900,#171513);color:var(--paper-50,#f6f2ec);font:700 14px/1 var(--mv-display)}
+.cs-feat h3{margin:24px 0 0;font:600 24px/1.1 var(--mv-display);letter-spacing:-.02em}
+.cs-feat p{margin:0;color:var(--ink-600,#5a544d);font:400 16px/1.55 var(--mv-body)}
+.cs-quote{margin:36px 0 0;padding:clamp(28px,4vw,48px);border-radius:28px;background:var(--ink-900,#171513);color:var(--paper-50,#f6f2ec)}
+.cs-quote blockquote{margin:0;font:600 clamp(24px,2.6vw,36px)/1.25 var(--mv-display);letter-spacing:-.02em}
+.cs-quote figcaption{margin-top:20px;color:var(--mist-300,#b8b1a7);font:500 15px/1.4 var(--mv-body)}
+.cs-quote .pg-ph{color:var(--mv-accent)}
+.cs-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:36px 0 0;padding:0;list-style:none;border-top:1px solid var(--line-light,#d8d0c4)}
+.cs-results li{padding:24px 24px 0 0}
+.cs-results li+li{padding-left:24px;border-left:1px solid var(--line-light,#d8d0c4)}
+.cs-results b{display:block;font:700 clamp(36px,4vw,56px)/1 var(--mv-display);letter-spacing:-.04em;color:var(--coral-700,#b9381f)}
+.cs-results span{display:block;margin-top:10px;color:var(--ink-600,#5a544d);font:400 15px/1.5 var(--mv-body)}
+/* next project */
+.cs-next{border-top:1px solid var(--line-light,#d8d0c4);background:var(--paper-50,#f6f2ec);color:var(--ink-900,#171513)}
+.cs-next a,.cs-next a:hover{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding:clamp(56px,7vw,104px) 0;color:inherit;text-decoration:none}
+.cs-next p{margin:0;color:var(--ink-600,#5a544d);font:600 13px/1.25 var(--mv-body);letter-spacing:.16em;text-transform:uppercase}
+.cs-next h2{margin:16px 0 0;font:700 clamp(48px,8vw,128px)/.9 var(--mv-display);letter-spacing:-.045em;transition:transform .4s var(--mv-ease),color .2s}
+.cs-next a:hover h2{transform:translateX(16px);color:var(--coral-700,#b9381f)}
+.cs-arrow{display:inline-grid;place-items:center;width:clamp(72px,8vw,120px);height:clamp(72px,8vw,120px);border-radius:50%;background:var(--ink-900,#171513);color:var(--paper-50,#f6f2ec);transition:transform .4s var(--mv-ease),background-color .2s}
+.cs-arrow svg{width:36%;height:36%}
+.cs-next a:hover .cs-arrow{transform:rotate(-45deg);background:var(--coral-700,#b9381f)}
+@media (max-width:999px){.cs-spec{grid-template-columns:1fr 1fr}.cs-spec div:nth-child(3){padding-left:0;border-left:0}.cs-body{grid-template-columns:1fr}.cs-side{position:static}.cs-feats{grid-template-columns:1fr}.cs-feat{min-height:0}}
+@media (max-width:599px){.cs-spec{grid-template-columns:1fr}.cs-spec div+div{padding-left:0;border-left:0}.cs-results{grid-template-columns:1fr}.cs-results li+li{padding-left:0;border-left:0}.cs{--cs-radius:20px}.cs-frame{padding:8px}}
+</style>
+</helmet>
+<div class="mv-page cs">
+<dc-import name="SiteHeader" current="Work" hint-size="100%,104px"></dc-import>
+
+<main id="main">
+<section class="pg-hero cs-hero" aria-labelledby="cs-title">
+<div class="mv-wrap">
+<a class="cs-back" href="WorkPage.dc.html"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14 8H3M7 3.5 2.5 8 7 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>All work</a>
+<p class="pg-eyebrow">Case study · Client project</p>
+<h1 class="pg-h1 cs-h1" id="cs-title">Guardian Angel</h1>
+<p class="pg-lede">A custom WordPress theme for a brand of wearable 360° safety lights, built from the client’s own design, with flexible page sections and a kit builder.</p>
+<dl class="cs-spec">
+<div><dt>Client</dt><dd>Guardian Angel</dd></div>
+<div><dt>What we did</dt><dd>Custom WordPress theme, ACF flexible content, kit builder</dd></div>
+<div><dt>Design</dt><dd>Supplied by the client</dd></div>
+<div><dt>Live site</dt><dd><a href="https://maltavisions.com/portfolio/guardian-angel/">View the project</a></dd></div>
+</dl>
+</div>
+</section>
+
+<div class="cs-stage">
+<div class="mv-wrap">
+<figure class="cs-frame" style="margin: 0">
+<img src="/_blob/2e1a6974ceed63466a4f3bc75b6ddb80" width="1800" height="834" alt="Guardian Angel homepage: the headline “Wearable 360° lights designed for every activity.” beside a hand holding a GA safety light.">
+</figure>
+</div>
+</div>
+
+<section class="pg-sec pg-sec--paper" aria-label="Case study">
+<div class="mv-wrap cs-body">
+<aside class="cs-side">
+<h2>In this case study</h2>
+<ul class="cs-toc">
+<li><a href="#cs-brief">The brief</a></li>
+<li><a href="#cs-built">What we built</a></li>
+<li><a href="#cs-editing">How the team edits it</a></li>
+<li><a href="#cs-result">The result</a></li>
+</ul>
+<a class="mv-btn mv-btn--ink" href="ContactPage.dc.html" style="align-self: flex-start">Start a similar project<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</aside>
+
+<div>
+<article class="cs-chapter" id="cs-brief">
+<p class="cs-k">01 · The brief</p>
+<h2 class="cs-h2">Turn a finished design into a site the team can run.</h2>
+<p class="cs-p">Guardian Angel came to us with the design already done. The job was to build it faithfully in WordPress and make every page something their own team could update. <em class="pg-ph">[Add one or two sentences on the client’s goal in their words.]</em></p>
+</article>
+
+<article class="cs-chapter" id="cs-built">
+<p class="cs-k">02 · What we built</p>
+<h2 class="cs-h2">A custom theme, built around how they sell.</h2>
+<ul class="cs-feats">
+<li class="cs-feat"><h3>Custom theme</h3><p>Built from the client’s design, pixel by pixel, with no page builder in the way.</p></li>
+<li class="cs-feat"><h3>Flexible sections</h3><p>ACF flexible content lets editors assemble pages from ready-made sections.</p></li>
+<li class="cs-feat"><h3>Kit builder</h3><p>A guided builder for putting a set of lights together. <em class="pg-ph">[Describe how it works.]</em></p></li>
+</ul>
+</article>
+
+<article class="cs-chapter" id="cs-editing">
+<p class="cs-k">03 · How the team edits it</p>
+<h2 class="cs-h2">New pages without asking a developer.</h2>
+<p class="cs-p">Each section is a block of fields with sensible defaults, so editors pick a section, fill it in and publish. <strong>The layout stays on-brand</strong> because spacing, type and colour live in the theme, not in the editor’s hands.</p>
+<figure class="cs-quote">
+<blockquote><em class="pg-ph">[Client quote, once approved: one or two sentences about working with MaltaVisions.]</em></blockquote>
+<figcaption><em class="pg-ph">[Name, role]</em>, Guardian Angel</figcaption>
+</figure>
+</article>
+
+<article class="cs-chapter" id="cs-result">
+<p class="cs-k">04 · The result</p>
+<h2 class="cs-h2">Live, and in the client’s hands.</h2>
+<p class="cs-p">Add real figures only once the client has confirmed them.</p>
+<ul class="cs-results">
+<li><b class="pg-ph">[00]</b><span>[Result, for example pages the team built themselves after launch]</span></li>
+<li><b class="pg-ph">[00]</b><span>[Result, for example kits configured per month]</span></li>
+<li><b class="pg-ph">[00]</b><span>[Result, for example weeks from design to launch]</span></li>
+</ul>
+</article>
+</div>
+</div>
+</section>
+
+<nav class="cs-next" aria-label="Next project">
+<div class="mv-wrap">
+<a href="WorkPage.dc.html">
+<div>
+<p>Next project</p>
+<h2>New England Conservatory</h2>
+</div>
+<span class="cs-arrow" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+</a>
+</div>
+</nav>
+</main>
+
+<dc-import name="SiteFooter" hint-size="100%,980px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mv/work-index",
+  "title": "MV · Work index",
+  "category": "maltavisions",
+  "icon": "portfolio",
+  "description": "Work page hero, tabs and project grid. Native Gutenberg block (no ACF).",
+  "textdomain": "maltavisions",
+  "style": "file:./style.css",
+  "editorScript": "file:./index.js",
+  "supports": {
+    "anchor": true,
+    "align": false,
+    "html": false,
+    "customClassName": false,
+    "color": false,
+    "spacing": false,
+    "typography": false,
+    "multiple": false
+  },
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "Selected work"
+    },
+    "titleBefore": {
+      "type": "string",
+      "default": "Work we’re proud to"
+    },
+    "titleEm": {
+      "type": "string",
+      "default": "sign."
+    },
+    "lede": {
+      "type": "string",
+      "default": "Client websites, our own products and AI work, all built in WordPress. Some started from a finished design, others from a blank page."
+    },
+    "note": {
+      "type": "string",
+      "default": "Not every project can be shown publicly. Ask us about work like yours."
+    },
+    "noteLinkLabel": {
+      "type": "string",
+      "default": "Get in touch"
+    },
+    "noteLinkUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "customProjects": {
+      "type": "boolean",
+      "default": false
+    },
+    "projects": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "group": { "type": "string" },
+          "kind": { "type": "string" },
+          "imageId": { "type": "number" },
+          "image": { "type": "string" },
+          "alt": { "type": "string" },
+          "role": { "type": "string" },
+          "content": { "type": "string" },
+          "site": { "type": "string" },
+          "tags": { "type": "string" },
+          "focus": { "type": "string" }
+        }
+      }
+    }
+  },
+  "render": "file:./render.php"
+}

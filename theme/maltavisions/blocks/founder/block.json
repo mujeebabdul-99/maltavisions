@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mv/founder",
+  "title": "MV · Founder",
+  "category": "maltavisions",
+  "icon": "businessperson",
+  "description": "Founder note, portrait and LinkedIn link. Native Gutenberg block (no ACF).",
+  "textdomain": "maltavisions",
+  "style": "mv-about-hero-style",
+  "editorScript": "file:./index.js",
+  "supports": {
+    "anchor": true,
+    "align": false,
+    "html": false,
+    "customClassName": false,
+    "color": false,
+    "spacing": false,
+    "typography": false,
+    "multiple": false
+  },
+  "attributes": {
+    "eyebrow": { "type": "string", "default": "About CEO" },
+    "note": {
+      "type": "string",
+      "default": "I am a FullStack WordPress developer, customer support, and relationships ninja.\n\nI am a community enthusiast, founder of WordPress Islamabad and Rawalpindi meetup, and Lead organizer of WordCamp Isb 2018. Passionate about coding, customer support, WordPress, and the community.\n\nI have worked with EleganThemes, WPMUDEV, and Automattic as a WordPress developer and Happiness Engineer (customer support)."
+    },
+    "notePlaceholder": { "type": "boolean", "default": false },
+    "name": { "type": "string", "default": "Sajid Javed" },
+    "role": { "type": "string", "default": "CEO of MaltaVisions" },
+    "initials": { "type": "string", "default": "SJ" },
+    "portraitCaption": { "type": "string", "default": "[Portrait of Sajid]" },
+    "imageId": { "type": "number", "default": 0 },
+    "imageAlt": { "type": "string", "default": "Sajid Javed" },
+    "linkedinLabel": { "type": "string", "default": "Connect on LinkedIn" },
+    "linkedinUrl": { "type": "string", "default": "https://pk.linkedin.com/in/sajid-javed" }
+  },
+  "render": "file:./render.php"
+}

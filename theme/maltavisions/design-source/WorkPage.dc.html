@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Work | MaltaVisions</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/mv/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;display=swap">
+<style>
+body{margin:0;background:#141312}
+a{color:inherit}a:hover{color:inherit}
+/* ===== WORK — filterable project list with a Grid / Index view switch =====
+   Knobs (scoped to .wk): --wk-radius card corners · --wk-gap grid gap · --wk-ratio image ratio */
+.wk{--wk-radius:28px;--wk-gap:20px;--wk-ratio:16/10.5;--wk-line:rgba(246,242,236,.12)}
+.wk-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:32px}
+.wk-count{display:flex;flex-direction:column;align-items:flex-end;gap:6px;padding-bottom:10px;text-align:right}
+.wk-count b{font:700 clamp(64px,8vw,120px)/.85 var(--mv-display);letter-spacing:-.05em;color:var(--mv-accent);font-variant-numeric:tabular-nums}
+.wk-count span{color:var(--mist-300,#b8b1a7);font:600 13px/1.25 var(--mv-body);letter-spacing:.16em;text-transform:uppercase}
+/* toolbar */
+.wk-bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:16px 0;margin-top:clamp(40px,5vw,72px);border-top:1px solid var(--wk-line);background:var(--charcoal-900,#141312)}
+.wk-filters,.wk-views{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.wk-chip{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid rgba(246,242,236,.2);border-radius:999px;background:none;color:var(--paper-50,#f6f2ec);font:500 15px/1 var(--mv-body);cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.wk-chip:hover{border-color:var(--paper-50,#f6f2ec)}
+.wk-chip[aria-pressed="true"]{background:var(--paper-50,#f6f2ec);border-color:var(--paper-50,#f6f2ec);color:var(--ink-900,#171513)}
+.wk-chip small{font:600 12px/1 var(--mv-body);opacity:.6;font-variant-numeric:tabular-nums}
+.wk-view{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid rgba(246,242,236,.2);border-radius:50%;background:none;color:var(--paper-50,#f6f2ec);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.wk-view svg{width:18px;height:18px}
+.wk-view[aria-pressed="true"]{background:var(--mv-accent);border-color:var(--mv-accent);color:var(--ink-900,#171513)}
+/* grid view */
+.wk-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--wk-gap);margin:clamp(24px,3vw,40px) 0 0;padding:0;list-style:none}
+.wk-card{grid-column:span 6;display:flex;flex-direction:column}
+.wk-card.is-wide{grid-column:span 7}
+.wk-card.is-narrow{grid-column:span 5}
+.wk-card.is-full{grid-column:1/-1}
+.wk-card.is-full .wk-shot{aspect-ratio:21/8}
+.wk-card>a,.wk-card>a:hover{display:flex;flex-direction:column;flex:1;color:inherit;text-decoration:none}
+.wk-media{position:relative;padding:10px;border:1px solid var(--wk-line);border-radius:var(--wk-radius);background:rgba(246,242,236,.04);transition:border-color .25s,transform .35s var(--mv-ease)}
+.wk-shot{position:relative;overflow:hidden;aspect-ratio:var(--wk-ratio);border-radius:calc(var(--wk-radius) - 10px);background:var(--charcoal-800,#1c1a18)}
+.wk-shot img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--mv-ease)}
+.wk-card>a:hover .wk-media{border-color:rgba(246,242,236,.3);transform:translateY(-4px)}
+.wk-card>a:hover .wk-shot img{transform:scale(1.035)}
+.wk-go{position:absolute;right:22px;bottom:22px;display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--paper-50,#f6f2ec);color:var(--ink-900,#171513);transition:transform .3s var(--mv-ease),background-color .2s}
+.wk-go svg{width:18px;height:18px}
+.wk-card>a:hover .wk-go{background:var(--mv-accent);transform:rotate(-45deg)}
+.wk-info{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;padding:22px 8px 0}
+.wk-num{grid-row:span 3;padding-top:8px;color:var(--mist-300,#b8b1a7);font:500 14px/1 var(--mv-body);font-variant-numeric:tabular-nums}
+.wk-kind{margin:0;color:var(--mist-300,#b8b1a7);font:600 12px/1.3 var(--mv-body);letter-spacing:.16em;text-transform:uppercase}
+.wk-title{margin:0;font:600 clamp(28px,2.8vw,42px)/1.02 var(--mv-display);letter-spacing:-.035em}
+.wk-role{margin:6px 0 0;max-width:46ch;color:var(--mist-300,#b8b1a7);font:400 16px/1.5 var(--mv-body)}
+.wk-tags{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+/* SpecterAI illustration (no screenshot yet) */
+.wk-ill{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(120% 90% at 85% 0%,rgba(255,107,79,.22),rgba(255,107,79,0) 60%),#1a1816}
+.wk-win{width:78%;padding:14px;border:1px solid rgba(246,242,236,.14);border-radius:16px;background:rgba(246,242,236,.05)}
+.wk-win-top{display:flex;gap:6px;margin-bottom:14px}
+.wk-win-top i{width:8px;height:8px;border-radius:50%;background:rgba(246,242,236,.25)}
+.wk-line{height:8px;margin:0 0 8px;border-radius:4px;background:rgba(246,242,236,.14)}
+.wk-bub{max-width:70%;margin-top:12px;padding:10px 14px;border-radius:14px 14px 14px 4px;background:rgba(246,242,236,.1);color:var(--paper-50,#f6f2ec);font:500 13px/1.35 var(--mv-body)}
+.wk-bub.is-ai{margin-left:auto;border-radius:14px 14px 4px 14px;background:var(--mv-accent);color:var(--ink-900,#171513)}
+/* index view */
+.wk-index{margin:clamp(24px,3vw,40px) 0 0;padding:0;list-style:none;border-top:1px solid var(--wk-line)}
+.wk-row>a,.wk-row>a:hover{position:relative;display:grid;grid-template-columns:56px minmax(0,1.4fr) minmax(0,1fr) 52px;align-items:center;gap:24px;padding:28px 0;border-bottom:1px solid var(--wk-line);color:inherit;text-decoration:none}
+.wk-row .wk-title{font-size:clamp(32px,4.4vw,64px);transition:transform .35s var(--mv-ease),color .2s}
+.wk-row .wk-role{margin:0}
+.wk-row .wk-go{position:static;width:48px;height:48px;background:none;border:1px solid rgba(246,242,236,.24);color:var(--paper-50,#f6f2ec)}
+.wk-row>a:hover .wk-title{color:var(--mv-accent);transform:translateX(10px)}
+.wk-row>a:hover .wk-go{background:var(--mv-accent);border-color:var(--mv-accent);color:var(--ink-900,#171513);transform:rotate(-45deg)}
+.wk-peek{position:absolute;z-index:2;right:96px;top:50%;width:300px;aspect-ratio:16/10;overflow:hidden;border-radius:16px;border:1px solid rgba(246,242,236,.2);opacity:0;transform:translateY(-50%) rotate(-3deg) scale(.92);transition:opacity .25s,transform .35s var(--mv-ease);pointer-events:none;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.wk-peek img{width:100%;height:100%;object-fit:cover}
+.wk-row>a:hover .wk-peek{opacity:1;transform:translateY(-50%) rotate(-3deg) scale(1)}
+.wk-empty{margin:40px 0 0;color:var(--mist-300,#b8b1a7);font:400 17px/1.5 var(--mv-body)}
+.wk-note{margin:clamp(40px,5vw,64px) 0 0;padding-top:24px;border-top:1px solid var(--wk-line);color:var(--mist-300,#b8b1a7);font:400 16px/1.6 var(--mv-body)}
+.wk-note a,.wk-note a:hover{color:var(--paper-50,#f6f2ec);font-weight:600;text-underline-offset:4px}
+@media (max-width:999px){.wk-card,.wk-card.is-wide,.wk-card.is-narrow{grid-column:1/-1}.wk-card.is-full .wk-shot{aspect-ratio:var(--wk-ratio)}.wk-row>a{grid-template-columns:40px minmax(0,1fr) 48px}.wk-row .wk-role{display:none}.wk-peek{display:none}}
+@media (max-width:599px){.wk-head{grid-template-columns:1fr}.wk-count{align-items:flex-start;text-align:left}.wk-bar{position:static}.wk{--wk-radius:22px}.wk-info{grid-template-columns:1fr}.wk-num{display:none}.wk-tags{grid-column:1}}
+@media (prefers-reduced-motion:reduce){.wk *{transition-duration:1ms !important}}
+</style>
+</helmet>
+<div class="mv-page wk">
+<dc-import name="SiteHeader" current="Work" hint-size="100%,104px"></dc-import>
+
+<main id="main">
+<section class="pg-hero" aria-labelledby="wk-title">
+<div class="mv-wrap">
+<div class="wk-head">
+<div>
+<p class="pg-eyebrow">Selected work</p>
+<h1 class="pg-h1" id="wk-title">Work we’re proud to <em>sign.</em></h1>
+<p class="pg-lede">Client websites, our own products and AI work, all built in WordPress. Some started from a finished design, others from a blank page.</p>
+</div>
+<p class="wk-count"><b>{{countLabel}}</b><span>{{countWord}}</span></p>
+</div>
+
+<div class="wk-bar">
+<ul class="wk-filters" aria-label="Filter projects">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+<li><button class="wk-chip" type="button" aria-pressed="{{f.pressed}}" onClick="{{f.pick}}">{{f.label}}<small>{{f.count}}</small></button></li>
+</sc-for>
+</ul>
+<ul class="wk-views" aria-label="Layout">
+<li><button class="wk-view" type="button" aria-pressed="{{gridPressed}}" aria-label="Grid view" onClick="{{showGrid}}"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"></rect><rect x="10" y="2" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"></rect><rect x="2" y="10" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"></rect><rect x="10" y="10" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"></rect></svg></button></li>
+<li><button class="wk-view" type="button" aria-pressed="{{listPressed}}" aria-label="Index view" onClick="{{showList}}"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></li>
+</ul>
+</div>
+
+<p class="mv-sr" role="status">{{status}}</p>
+
+<sc-if value="{{isGrid}}" hint-placeholder-val="{{true}}">
+<ul class="wk-grid">
+<sc-for list="{{shown}}" as="p" hint-placeholder-count="5">
+<li class="{{p.cardClass}}">
+<a href="{{p.href}}">
+<div class="wk-media">
+<div class="wk-shot">
+<sc-if value="{{p.src}}" hint-placeholder-val="{{true}}">
+<img src="{{p.src}}" width="1800" height="1000" alt="{{p.alt}}" loading="lazy" style="object-position: {{p.focus}}">
+</sc-if>
+<sc-if value="{{p.ill}}" hint-placeholder-val="{{false}}">
+<div class="wk-ill" role="img" aria-label="Illustration: a lesson page where a student asks the AI tutor a question and gets an answer.">
+<div class="wk-win" aria-hidden="true">
+<div class="wk-win-top"><i></i><i></i><i></i></div>
+<div class="wk-line" style="width: 62%"></div>
+<div class="wk-line" style="width: 88%"></div>
+<div class="wk-line" style="width: 74%"></div>
+<p class="wk-bub">Can you explain recursion more simply?</p>
+<p class="wk-bub is-ai">Think of a set of nesting dolls…</p>
+</div>
+</div>
+</sc-if>
+</div>
+<span class="wk-go" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+</div>
+<div class="wk-info">
+<span class="wk-num" aria-hidden="true">{{p.num}}</span>
+<p class="wk-kind">{{p.kind}}</p>
+<h2 class="wk-title">{{p.title}}<span class="mv-sr">: {{p.linkLabel}}</span></h2>
+<p class="wk-role">{{p.role}}</p>
+<ul class="wk-tags">
+<sc-for list="{{p.tags}}" as="t" hint-placeholder-count="3"><li class="pg-tag">{{t}}</li></sc-for>
+</ul>
+</div>
+</a>
+</li>
+</sc-for>
+</ul>
+</sc-if>
+
+<sc-if value="{{isList}}" hint-placeholder-val="{{false}}">
+<ul class="wk-index">
+<sc-for list="{{shown}}" as="p" hint-placeholder-count="5">
+<li class="wk-row">
+<a href="{{p.href}}">
+<span class="wk-num" aria-hidden="true">{{p.num}}</span>
+<div>
+<p class="wk-kind">{{p.kind}}</p>
+<h2 class="wk-title">{{p.title}}<span class="mv-sr">: {{p.linkLabel}}</span></h2>
+</div>
+<p class="wk-role">{{p.role}}</p>
+<span class="wk-go" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<sc-if value="{{p.src}}" hint-placeholder-val="{{true}}">
+<span class="wk-peek" aria-hidden="true"><img src="{{p.src}}" alt="" loading="lazy" style="object-position: {{p.focus}}"></span>
+</sc-if>
+</a>
+</li>
+</sc-for>
+</ul>
+</sc-if>
+
+<p class="wk-note">Not every project can be shown publicly. Ask us about work like yours. <a href="ContactPage.dc.html">Get in touch</a></p>
+</div>
+</section>
+
+<dc-import name="ContactSection" hint-size="100%,940px"></dc-import>
+</main>
+
+<dc-import name="SiteFooter" hint-size="100%,980px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startView":{"editor":"enum","default":"grid","options":["grid","index"]},"$preview":{"width":1440,"height":5200}}'>
+class Component extends DCLogic {
+  data() {
+    return [
+      { id: 'guardian-angel', group: 'client', title: 'Guardian Angel', kind: 'Client project',
+        role: 'Custom WordPress theme with ACF flexible content and a kit builder.',
+        tags: ['WordPress theme', 'ACF flexible content', 'Kit builder'],
+        href: 'CaseStudyPage.dc.html', linkLabel: 'Read the case study',
+        src: '/_blob/2e1a6974ceed63466a4f3bc75b6ddb80', focus: '30% 0%',
+        alt: 'Guardian Angel homepage: wearable 360° safety lights beside a hand holding a GA light.' },
+      { id: 'nec', group: 'client', title: 'New England Conservatory', kind: 'Client project',
+        role: 'Custom WordPress features and blocks for an established site.',
+        tags: ['Custom features', 'Gutenberg blocks'],
+        href: 'https://necmusic.edu/', linkLabel: 'Visit the site',
+        src: '/_blob/05d887c3cba12df81802e6d4394abfe4', focus: '0% 0%',
+        alt: 'New England Conservatory homepage: “Advance your artistry.” over students performing in an orchestra.' },
+      { id: 'specterai', group: 'ai', title: 'SpecterAI', kind: 'AI project',
+        role: 'AI-assisted learning platform: a tutor on every lesson and AI evaluation of submitted solutions.',
+        tags: ['AI integration', 'Learning platform', 'Design to build'],
+        href: 'Main.dc.html#ai-title', linkLabel: 'See how it works', ill: true },
+      { id: 'fairwave', group: 'client', title: 'Fairwave', kind: 'Client project',
+        role: 'Custom WordPress development from a client-supplied design.',
+        tags: ['WordPress', 'Custom development'],
+        href: 'https://maltavisions.com/portfolio/fair-wave/', linkLabel: 'View project',
+        src: '/_blob/1a535c39095c6a8f87e4af5e033e82f9', focus: '38% 0%',
+        alt: 'Fairwave homepage: “Local specialty coffee, collected.” over a coffee farmer walking between banana plants.' },
+      { id: 'esf', group: 'product', title: 'Easy Social Feed', kind: 'Our product',
+        role: 'Our WordPress plugin for social walls from Instagram, X, YouTube and TikTok.',
+        tags: ['WordPress plugin', 'Social feeds'],
+        href: 'ProductsPage.dc.html', linkLabel: 'See the product',
+        src: '/_blob/738f065d22a31026158d44506a80550c', focus: '20% 0%',
+        alt: 'Easy Social Feed live editor: a social wall with network filters beside layout settings.' }
+    ];
+  }
+  renderVals() {
+    const st = this.state || {};
+    const filter = st.filter || 'all';
+    const view = st.view || (this.props.startView === 'index' ? 'index' : 'grid');
+    const all = this.data();
+    const groups = [['all', 'All'], ['client', 'Client work'], ['ai', 'AI'], ['product', 'Our products']];
+    const shown = all.filter((p) => filter === 'all' || p.group === filter);
+    const pad = (n) => (n < 10 ? '0' : '') + n;
+    return {
+      countLabel: pad(shown.length),
+      countWord: shown.length === 1 ? 'project' : 'projects',
+      status: shown.length + (shown.length === 1 ? ' project' : ' projects') + ' shown',
+      filters: groups.map(([id, label]) => ({
+        label,
+        count: id === 'all' ? all.length : all.filter((p) => p.group === id).length,
+        pressed: String(filter === id),
+        pick: () => this.setState({ filter: id })
+      })),
+      shown: shown.map((p, i) => {
+        const pair = Math.floor(i / 2), first = i % 2 === 0, last = i === shown.length - 1 && first;
+        const wide = last ? false : (pair % 2 === 0 ? first : !first);
+        return { ...p, num: pad(i + 1), src: p.src || '', ill: !!p.ill, focus: p.focus || '50% 0%', alt: p.alt || '',
+          cardClass: last ? 'wk-card is-full' : (wide ? 'wk-card is-wide' : 'wk-card is-narrow') };
+      }),
+      isGrid: view === 'grid',
+      isList: view === 'index',
+      gridPressed: String(view === 'grid'),
+      listPressed: String(view === 'index'),
+      showGrid: () => this.setState({ view: 'grid' }),
+      showList: () => this.setState({ view: 'index' })
+    };
+  }
+}
+</script>
+</body>
+</html>
